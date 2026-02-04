@@ -1,0 +1,10 @@
+`define MASTER 1
+`define SLAVE_NUMBER 1
+`define DATA_LENGTH 8
+`define SHIFT_DIRECTION 0
+`define CLOCK_PHASE 0
+`define CLOCK_POLARITY 0
+`define CLKCNT_WIDTH 32
+`define CLOCK_SEL 63
+`define DELAY_TIME 32
+`define INTERVAL_LENGTH 32

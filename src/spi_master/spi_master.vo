@@ -1,0 +1,2267 @@
+//Copyright (C)2014-2025 Gowin Semiconductor Corporation.
+//All rights reserved.
+//File Title: Post-PnR Verilog Simulation Model file
+//Tool Version: V1.9.11.03 Education
+//Created Time: Tue Feb  3 23:47:43 2026
+
+`timescale 100 ps/100 ps
+module SPI_MASTER_Top(
+	I_CLK,
+	I_RESETN,
+	I_TX_EN,
+	I_WADDR,
+	I_WDATA,
+	I_RX_EN,
+	I_RADDR,
+	MISO_MASTER,
+	MOSI_SLAVE,
+	SS_N_SLAVE,
+	SCLK_SLAVE,
+	O_RDATA,
+	O_SPI_INT,
+	MOSI_MASTER,
+	SS_N_MASTER,
+	SCLK_MASTER,
+	MISO_SLAVE
+);
+input I_CLK;
+input I_RESETN;
+input I_TX_EN;
+input [2:0] I_WADDR;
+input [7:0] I_WDATA;
+input I_RX_EN;
+input [2:0] I_RADDR;
+input MISO_MASTER;
+input MOSI_SLAVE;
+input SS_N_SLAVE;
+input SCLK_SLAVE;
+output [7:0] O_RDATA;
+output O_SPI_INT;
+output MOSI_MASTER;
+output [0:0] SS_N_MASTER;
+output SCLK_MASTER;
+output MISO_SLAVE;
+wire GND;
+wire I_CLK;
+wire [2:0] I_RADDR;
+wire I_RESETN;
+wire I_RX_EN;
+wire I_TX_EN;
+wire [2:0] I_WADDR;
+wire [7:0] I_WDATA;
+wire MISO_MASTER;
+wire MISO_SLAVE;
+wire MOSI_MASTER;
+wire MOSI_SLAVE;
+wire [7:0] O_RDATA;
+wire O_SPI_INT;
+wire SCLK_MASTER;
+wire SCLK_SLAVE;
+wire [0:0] SS_N_MASTER;
+wire SS_N_SLAVE;
+wire VCC;
+wire \u_spi_master/n84_14 ;
+wire \u_spi_master/n84_15 ;
+wire \u_spi_master/n85_14 ;
+wire \u_spi_master/n85_15 ;
+wire \u_spi_master/n86_14 ;
+wire \u_spi_master/n86_15 ;
+wire \u_spi_master/n87_14 ;
+wire \u_spi_master/n87_15 ;
+wire \u_spi_master/n88_14 ;
+wire \u_spi_master/n88_15 ;
+wire \u_spi_master/n813_4 ;
+wire \u_spi_master/n820_3 ;
+wire \u_spi_master/n828_3 ;
+wire \u_spi_master/n220_3 ;
+wire \u_spi_master/n614_3 ;
+wire \u_spi_master/n615_3 ;
+wire \u_spi_master/n616_3 ;
+wire \u_spi_master/n617_3 ;
+wire \u_spi_master/n618_3 ;
+wire \u_spi_master/n619_3 ;
+wire \u_spi_master/n620_3 ;
+wire \u_spi_master/n664_3 ;
+wire \u_spi_master/n685_3 ;
+wire \u_spi_master/n705_5 ;
+wire \u_spi_master/n431_16 ;
+wire \u_spi_master/pending_data_8 ;
+wire \u_spi_master/MOSI_MASTER_5 ;
+wire \u_spi_master/reg_trdy_8 ;
+wire \u_spi_master/reg_toe_8 ;
+wire \u_spi_master/reg_rrdy_8 ;
+wire \u_spi_master/n621_6 ;
+wire \u_spi_master/n542_8 ;
+wire \u_spi_master/n541_7 ;
+wire \u_spi_master/n540_7 ;
+wire \u_spi_master/n539_7 ;
+wire \u_spi_master/n538_7 ;
+wire \u_spi_master/n537_7 ;
+wire \u_spi_master/n430_23 ;
+wire \u_spi_master/n295_7 ;
+wire \u_spi_master/n296_7 ;
+wire \u_spi_master/n297_7 ;
+wire \u_spi_master/n298_7 ;
+wire \u_spi_master/n299_7 ;
+wire \u_spi_master/n300_7 ;
+wire \u_spi_master/n301_7 ;
+wire \u_spi_master/n302_7 ;
+wire \u_spi_master/n303_7 ;
+wire \u_spi_master/n304_7 ;
+wire \u_spi_master/n305_7 ;
+wire \u_spi_master/n306_7 ;
+wire \u_spi_master/n307_7 ;
+wire \u_spi_master/n308_7 ;
+wire \u_spi_master/n309_7 ;
+wire \u_spi_master/n310_7 ;
+wire \u_spi_master/n311_7 ;
+wire \u_spi_master/n312_7 ;
+wire \u_spi_master/n313_7 ;
+wire \u_spi_master/n314_7 ;
+wire \u_spi_master/n315_7 ;
+wire \u_spi_master/n316_7 ;
+wire \u_spi_master/n317_7 ;
+wire \u_spi_master/n319_7 ;
+wire \u_spi_master/n320_7 ;
+wire \u_spi_master/n321_7 ;
+wire \u_spi_master/n322_7 ;
+wire \u_spi_master/n323_7 ;
+wire \u_spi_master/n324_7 ;
+wire \u_spi_master/n325_7 ;
+wire \u_spi_master/n326_8 ;
+wire \u_spi_master/n186_6 ;
+wire \u_spi_master/O_SPI_INT_d_3 ;
+wire \u_spi_master/O_SPI_INT_d_4 ;
+wire \u_spi_master/n201_5 ;
+wire \u_spi_master/n248_4 ;
+wire \u_spi_master/n614_4 ;
+wire \u_spi_master/n684_4 ;
+wire \u_spi_master/n685_4 ;
+wire \u_spi_master/n429_26 ;
+wire \u_spi_master/n429_27 ;
+wire \u_spi_master/n429_28 ;
+wire \u_spi_master/n431_17 ;
+wire \u_spi_master/n431_18 ;
+wire \u_spi_master/n431_19 ;
+wire \u_spi_master/data_cnt_5_9 ;
+wire \u_spi_master/reg_toe_9 ;
+wire \u_spi_master/reg_rrdy_9 ;
+wire \u_spi_master/n542_9 ;
+wire \u_spi_master/n539_8 ;
+wire \u_spi_master/n537_8 ;
+wire \u_spi_master/reg_data_out_0_7 ;
+wire \u_spi_master/reg_data_out_0_8 ;
+wire \u_spi_master/reg_data_out_1_7 ;
+wire \u_spi_master/reg_data_out_1_8 ;
+wire \u_spi_master/reg_data_out_7_7 ;
+wire \u_spi_master/reg_data_out_7_8 ;
+wire \u_spi_master/n295_8 ;
+wire \u_spi_master/n295_9 ;
+wire \u_spi_master/n295_10 ;
+wire \u_spi_master/n296_8 ;
+wire \u_spi_master/n297_8 ;
+wire \u_spi_master/n300_8 ;
+wire \u_spi_master/n303_8 ;
+wire \u_spi_master/n305_8 ;
+wire \u_spi_master/n306_8 ;
+wire \u_spi_master/n309_8 ;
+wire \u_spi_master/n309_9 ;
+wire \u_spi_master/n310_8 ;
+wire \u_spi_master/n314_8 ;
+wire \u_spi_master/n317_8 ;
+wire \u_spi_master/n321_8 ;
+wire \u_spi_master/n323_8 ;
+wire \u_spi_master/n186_7 ;
+wire \u_spi_master/n201_6 ;
+wire \u_spi_master/n201_7 ;
+wire \u_spi_master/n685_5 ;
+wire \u_spi_master/n429_29 ;
+wire \u_spi_master/n429_30 ;
+wire \u_spi_master/n429_31 ;
+wire \u_spi_master/n431_20 ;
+wire \u_spi_master/n542_10 ;
+wire \u_spi_master/reg_data_out_0_9 ;
+wire \u_spi_master/n295_11 ;
+wire \u_spi_master/n295_12 ;
+wire \u_spi_master/n295_13 ;
+wire \u_spi_master/n295_14 ;
+wire \u_spi_master/n309_10 ;
+wire \u_spi_master/n309_11 ;
+wire \u_spi_master/n319_9 ;
+wire \u_spi_master/n201_8 ;
+wire \u_spi_master/n201_9 ;
+wire \u_spi_master/n201_10 ;
+wire \u_spi_master/n201_11 ;
+wire \u_spi_master/n201_12 ;
+wire \u_spi_master/n201_13 ;
+wire \u_spi_master/n429_32 ;
+wire \u_spi_master/n429_33 ;
+wire \u_spi_master/n429_34 ;
+wire \u_spi_master/n431_21 ;
+wire \u_spi_master/n650_5 ;
+wire \u_spi_master/n248_6 ;
+wire \u_spi_master/n305_11 ;
+wire \u_spi_master/n299_10 ;
+wire \u_spi_master/n298_10 ;
+wire \u_spi_master/n303_11 ;
+wire \u_spi_master/n319_11 ;
+wire \u_spi_master/n201_15 ;
+wire \u_spi_master/n429_36 ;
+wire \u_spi_master/n435_13 ;
+wire \u_spi_master/n684_6 ;
+wire \u_spi_master/n314_11 ;
+wire \u_spi_master/n318_9 ;
+wire \u_spi_master/data_cnt_5_11 ;
+wire \u_spi_master/n201_17 ;
+wire \u_spi_master/rx_latch_flag ;
+wire \u_spi_master/reg_tmt ;
+wire \u_spi_master/pending_data ;
+wire \u_spi_master/reg_trdy ;
+wire \u_spi_master/reg_toe ;
+wire \u_spi_master/reg_rrdy ;
+wire \u_spi_master/reg_roe ;
+wire \u_spi_master/n84_17 ;
+wire \u_spi_master/n85_17 ;
+wire \u_spi_master/n86_17 ;
+wire \u_spi_master/n87_17 ;
+wire \u_spi_master/n88_17 ;
+wire \u_spi_master/n14_6 ;
+wire \u_spi_master/n203_5 ;
+wire [7:0] \u_spi_master/reg_data_out ;
+wire [7:0] \u_spi_master/reg_txdata ;
+wire [7:0] \u_spi_master/reg_control ;
+wire [0:0] \u_spi_master/reg_ssmask ;
+wire [7:0] \u_spi_master/reg_rxdata ;
+wire [7:0] \u_spi_master/rx_shift_data ;
+wire [31:0] \u_spi_master/clock_cnt ;
+wire [2:0] \u_spi_master/c_status ;
+wire [2:0] \u_spi_master/n_status ;
+wire [5:0] \u_spi_master/data_cnt ;
+wire [7:1] \u_spi_master/tx_shift_data ;
+VCC VCC_cZ (
+  .V(VCC)
+);
+GND GND_cZ (
+  .G(GND)
+);
+GSR GSR (
+	.GSRI(VCC)
+);
+LUT3 \u_spi_master/n84_s12  (
+	.I0(\u_spi_master/reg_rxdata [6]),
+	.I1(\u_spi_master/reg_txdata [6]),
+	.I2(I_RADDR[0]),
+	.F(\u_spi_master/n84_14 )
+);
+defparam \u_spi_master/n84_s12 .INIT=8'hCA;
+LUT3 \u_spi_master/n84_s13  (
+	.I0(\u_spi_master/reg_rrdy ),
+	.I1(\u_spi_master/reg_control [6]),
+	.I2(I_RADDR[0]),
+	.F(\u_spi_master/n84_15 )
+);
+defparam \u_spi_master/n84_s13 .INIT=8'hCA;
+LUT3 \u_spi_master/n85_s12  (
+	.I0(\u_spi_master/reg_rxdata [5]),
+	.I1(\u_spi_master/reg_txdata [5]),
+	.I2(I_RADDR[0]),
+	.F(\u_spi_master/n85_14 )
+);
+defparam \u_spi_master/n85_s12 .INIT=8'hCA;
+LUT3 \u_spi_master/n85_s13  (
+	.I0(\u_spi_master/reg_trdy ),
+	.I1(\u_spi_master/reg_control [5]),
+	.I2(I_RADDR[0]),
+	.F(\u_spi_master/n85_15 )
+);
+defparam \u_spi_master/n85_s13 .INIT=8'hCA;
+LUT3 \u_spi_master/n86_s12  (
+	.I0(\u_spi_master/reg_rxdata [4]),
+	.I1(\u_spi_master/reg_txdata [4]),
+	.I2(I_RADDR[0]),
+	.F(\u_spi_master/n86_14 )
+);
+defparam \u_spi_master/n86_s12 .INIT=8'hCA;
+LUT3 \u_spi_master/n86_s13  (
+	.I0(\u_spi_master/reg_tmt ),
+	.I1(\u_spi_master/reg_control [4]),
+	.I2(I_RADDR[0]),
+	.F(\u_spi_master/n86_15 )
+);
+defparam \u_spi_master/n86_s13 .INIT=8'hCA;
+LUT3 \u_spi_master/n87_s12  (
+	.I0(\u_spi_master/reg_rxdata [3]),
+	.I1(\u_spi_master/reg_txdata [3]),
+	.I2(I_RADDR[0]),
+	.F(\u_spi_master/n87_14 )
+);
+defparam \u_spi_master/n87_s12 .INIT=8'hCA;
+LUT3 \u_spi_master/n87_s13  (
+	.I0(\u_spi_master/reg_toe ),
+	.I1(\u_spi_master/reg_control [3]),
+	.I2(I_RADDR[0]),
+	.F(\u_spi_master/n87_15 )
+);
+defparam \u_spi_master/n87_s13 .INIT=8'hCA;
+LUT3 \u_spi_master/n88_s12  (
+	.I0(\u_spi_master/reg_rxdata [2]),
+	.I1(\u_spi_master/reg_txdata [2]),
+	.I2(I_RADDR[0]),
+	.F(\u_spi_master/n88_14 )
+);
+defparam \u_spi_master/n88_s12 .INIT=8'hCA;
+LUT3 \u_spi_master/n88_s13  (
+	.I0(\u_spi_master/reg_roe ),
+	.I1(\u_spi_master/reg_control [2]),
+	.I2(I_RADDR[0]),
+	.F(\u_spi_master/n88_15 )
+);
+defparam \u_spi_master/n88_s13 .INIT=8'hCA;
+LUT4 \u_spi_master/n813_s0  (
+	.I0(I_WADDR[1]),
+	.I1(I_WADDR[2]),
+	.I2(I_WADDR[0]),
+	.I3(I_TX_EN),
+	.F(\u_spi_master/n813_4 )
+);
+defparam \u_spi_master/n813_s0 .INIT=16'h1000;
+LUT4 \u_spi_master/n820_s0  (
+	.I0(I_WADDR[2]),
+	.I1(I_WADDR[1]),
+	.I2(I_WADDR[0]),
+	.I3(I_TX_EN),
+	.F(\u_spi_master/n820_3 )
+);
+defparam \u_spi_master/n820_s0 .INIT=16'h4000;
+LUT4 \u_spi_master/n828_s0  (
+	.I0(I_WADDR[0]),
+	.I1(I_WADDR[1]),
+	.I2(I_WADDR[2]),
+	.I3(I_TX_EN),
+	.F(\u_spi_master/n828_3 )
+);
+defparam \u_spi_master/n828_s0 .INIT=16'h1000;
+LUT3 \u_spi_master/O_SPI_INT_d_s  (
+	.I0(\u_spi_master/O_SPI_INT_d_3 ),
+	.I1(\u_spi_master/reg_control [5]),
+	.I2(\u_spi_master/O_SPI_INT_d_4 ),
+	.F(O_SPI_INT)
+);
+defparam \u_spi_master/O_SPI_INT_d_s .INIT=8'h4F;
+LUT3 \u_spi_master/n220_s0  (
+	.I0(SCLK_MASTER),
+	.I1(\u_spi_master/n201_15 ),
+	.I2(\u_spi_master/n201_5 ),
+	.F(\u_spi_master/n220_3 )
+);
+defparam \u_spi_master/n220_s0 .INIT=8'h40;
+LUT3 \u_spi_master/n614_s0  (
+	.I0(\u_spi_master/reg_txdata [7]),
+	.I1(\u_spi_master/tx_shift_data [7]),
+	.I2(\u_spi_master/n614_4 ),
+	.F(\u_spi_master/n614_3 )
+);
+defparam \u_spi_master/n614_s0 .INIT=8'hAC;
+LUT3 \u_spi_master/n615_s0  (
+	.I0(\u_spi_master/reg_txdata [6]),
+	.I1(\u_spi_master/tx_shift_data [6]),
+	.I2(\u_spi_master/n614_4 ),
+	.F(\u_spi_master/n615_3 )
+);
+defparam \u_spi_master/n615_s0 .INIT=8'hAC;
+LUT3 \u_spi_master/n616_s0  (
+	.I0(\u_spi_master/reg_txdata [5]),
+	.I1(\u_spi_master/tx_shift_data [5]),
+	.I2(\u_spi_master/n614_4 ),
+	.F(\u_spi_master/n616_3 )
+);
+defparam \u_spi_master/n616_s0 .INIT=8'hAC;
+LUT3 \u_spi_master/n617_s0  (
+	.I0(\u_spi_master/reg_txdata [4]),
+	.I1(\u_spi_master/tx_shift_data [4]),
+	.I2(\u_spi_master/n614_4 ),
+	.F(\u_spi_master/n617_3 )
+);
+defparam \u_spi_master/n617_s0 .INIT=8'hAC;
+LUT3 \u_spi_master/n618_s0  (
+	.I0(\u_spi_master/reg_txdata [3]),
+	.I1(\u_spi_master/tx_shift_data [3]),
+	.I2(\u_spi_master/n614_4 ),
+	.F(\u_spi_master/n618_3 )
+);
+defparam \u_spi_master/n618_s0 .INIT=8'hAC;
+LUT3 \u_spi_master/n619_s0  (
+	.I0(\u_spi_master/reg_txdata [2]),
+	.I1(\u_spi_master/tx_shift_data [2]),
+	.I2(\u_spi_master/n614_4 ),
+	.F(\u_spi_master/n619_3 )
+);
+defparam \u_spi_master/n619_s0 .INIT=8'hAC;
+LUT3 \u_spi_master/n620_s0  (
+	.I0(\u_spi_master/reg_txdata [1]),
+	.I1(\u_spi_master/tx_shift_data [1]),
+	.I2(\u_spi_master/n614_4 ),
+	.F(\u_spi_master/n620_3 )
+);
+defparam \u_spi_master/n620_s0 .INIT=8'hAC;
+LUT2 \u_spi_master/n664_s0  (
+	.I0(\u_spi_master/reg_trdy ),
+	.I1(\u_spi_master/n813_4 ),
+	.F(\u_spi_master/n664_3 )
+);
+defparam \u_spi_master/n664_s0 .INIT=4'h4;
+LUT4 \u_spi_master/n685_s0  (
+	.I0(\u_spi_master/reg_rrdy ),
+	.I1(\u_spi_master/n685_4 ),
+	.I2(\u_spi_master/n201_5 ),
+	.I3(\u_spi_master/n684_4 ),
+	.F(\u_spi_master/n685_3 )
+);
+defparam \u_spi_master/n685_s0 .INIT=16'hACCC;
+LUT4 \u_spi_master/n705_s1  (
+	.I0(\u_spi_master/c_status [0]),
+	.I1(\u_spi_master/c_status [1]),
+	.I2(\u_spi_master/c_status [2]),
+	.I3(\u_spi_master/pending_data ),
+	.F(\u_spi_master/n705_5 )
+);
+defparam \u_spi_master/n705_s1 .INIT=16'h0001;
+LUT4 \u_spi_master/n431_s10  (
+	.I0(\u_spi_master/n431_17 ),
+	.I1(\u_spi_master/n431_18 ),
+	.I2(\u_spi_master/n431_19 ),
+	.I3(\u_spi_master/n429_28 ),
+	.F(\u_spi_master/n431_16 )
+);
+defparam \u_spi_master/n431_s10 .INIT=16'hFFF2;
+LUT4 \u_spi_master/pending_data_s3  (
+	.I0(\u_spi_master/c_status [1]),
+	.I1(\u_spi_master/c_status [2]),
+	.I2(\u_spi_master/c_status [0]),
+	.I3(\u_spi_master/n813_4 ),
+	.F(\u_spi_master/pending_data_8 )
+);
+defparam \u_spi_master/pending_data_s3 .INIT=16'hFF10;
+LUT4 \u_spi_master/MOSI_MASTER_s3  (
+	.I0(\u_spi_master/n201_15 ),
+	.I1(\u_spi_master/n201_5 ),
+	.I2(SCLK_MASTER),
+	.I3(\u_spi_master/n614_4 ),
+	.F(\u_spi_master/MOSI_MASTER_5 )
+);
+defparam \u_spi_master/MOSI_MASTER_s3 .INIT=16'hFF80;
+LUT2 \u_spi_master/reg_trdy_s3  (
+	.I0(\u_spi_master/n813_4 ),
+	.I1(\u_spi_master/n650_5 ),
+	.F(\u_spi_master/reg_trdy_8 )
+);
+defparam \u_spi_master/reg_trdy_s3 .INIT=4'hE;
+LUT3 \u_spi_master/reg_toe_s3  (
+	.I0(\u_spi_master/reg_toe_9 ),
+	.I1(I_WADDR[2]),
+	.I2(I_TX_EN),
+	.F(\u_spi_master/reg_toe_8 )
+);
+defparam \u_spi_master/reg_toe_s3 .INIT=8'h10;
+LUT4 \u_spi_master/reg_rrdy_s3  (
+	.I0(\u_spi_master/n201_5 ),
+	.I1(\u_spi_master/n684_4 ),
+	.I2(I_RADDR[0]),
+	.I3(\u_spi_master/reg_rrdy_9 ),
+	.F(\u_spi_master/reg_rrdy_8 )
+);
+defparam \u_spi_master/reg_rrdy_s3 .INIT=16'h8F88;
+LUT2 \u_spi_master/n621_s1  (
+	.I0(\u_spi_master/reg_txdata [0]),
+	.I1(\u_spi_master/n614_4 ),
+	.F(\u_spi_master/n621_6 )
+);
+defparam \u_spi_master/n621_s1 .INIT=4'h8;
+LUT3 \u_spi_master/n542_s3  (
+	.I0(\u_spi_master/n542_9 ),
+	.I1(\u_spi_master/n201_5 ),
+	.I2(\u_spi_master/data_cnt [0]),
+	.F(\u_spi_master/n542_8 )
+);
+defparam \u_spi_master/n542_s3 .INIT=8'h07;
+LUT2 \u_spi_master/n541_s2  (
+	.I0(\u_spi_master/data_cnt [0]),
+	.I1(\u_spi_master/data_cnt [1]),
+	.F(\u_spi_master/n541_7 )
+);
+defparam \u_spi_master/n541_s2 .INIT=4'h6;
+LUT3 \u_spi_master/n540_s2  (
+	.I0(\u_spi_master/data_cnt [0]),
+	.I1(\u_spi_master/data_cnt [1]),
+	.I2(\u_spi_master/data_cnt [2]),
+	.F(\u_spi_master/n540_7 )
+);
+defparam \u_spi_master/n540_s2 .INIT=8'h78;
+LUT4 \u_spi_master/n539_s2  (
+	.I0(\u_spi_master/n429_26 ),
+	.I1(\u_spi_master/n429_27 ),
+	.I2(\u_spi_master/n539_8 ),
+	.I3(\u_spi_master/data_cnt [3]),
+	.F(\u_spi_master/n539_7 )
+);
+defparam \u_spi_master/n539_s2 .INIT=16'h0770;
+LUT3 \u_spi_master/n538_s2  (
+	.I0(\u_spi_master/data_cnt [3]),
+	.I1(\u_spi_master/n539_8 ),
+	.I2(\u_spi_master/data_cnt [4]),
+	.F(\u_spi_master/n538_7 )
+);
+defparam \u_spi_master/n538_s2 .INIT=8'h78;
+LUT4 \u_spi_master/n537_s2  (
+	.I0(\u_spi_master/n201_5 ),
+	.I1(\u_spi_master/n542_9 ),
+	.I2(\u_spi_master/n537_8 ),
+	.I3(\u_spi_master/data_cnt [5]),
+	.F(\u_spi_master/n537_7 )
+);
+defparam \u_spi_master/n537_s2 .INIT=16'h0770;
+LUT4 \u_spi_master/n430_s13  (
+	.I0(\u_spi_master/n429_27 ),
+	.I1(\u_spi_master/c_status [0]),
+	.I2(\u_spi_master/c_status [2]),
+	.I3(\u_spi_master/c_status [1]),
+	.F(\u_spi_master/n430_23 )
+);
+defparam \u_spi_master/n430_s13 .INIT=16'h050C;
+LUT4 \u_spi_master/reg_data_out_0_s1  (
+	.I0(I_RADDR[2]),
+	.I1(\u_spi_master/reg_data_out_0_7 ),
+	.I2(\u_spi_master/reg_data_out_0_8 ),
+	.I3(I_RESETN),
+	.F(\u_spi_master/reg_data_out [0])
+);
+defparam \u_spi_master/reg_data_out_0_s1 .INIT=16'h0D00;
+LUT4 \u_spi_master/reg_data_out_1_s1  (
+	.I0(\u_spi_master/reg_rxdata [1]),
+	.I1(I_RADDR[0]),
+	.I2(\u_spi_master/reg_data_out_1_7 ),
+	.I3(\u_spi_master/reg_data_out_1_8 ),
+	.F(\u_spi_master/reg_data_out [1])
+);
+defparam \u_spi_master/reg_data_out_1_s1 .INIT=16'h2C00;
+LUT4 \u_spi_master/reg_data_out_7_s1  (
+	.I0(\u_spi_master/reg_control [7]),
+	.I1(\u_spi_master/reg_data_out_7_7 ),
+	.I2(\u_spi_master/reg_data_out_7_8 ),
+	.I3(\u_spi_master/reg_data_out_1_8 ),
+	.F(\u_spi_master/reg_data_out [7])
+);
+defparam \u_spi_master/reg_data_out_7_s1 .INIT=16'hB000;
+LUT4 \u_spi_master/n295_s2  (
+	.I0(\u_spi_master/n295_8 ),
+	.I1(\u_spi_master/n295_9 ),
+	.I2(\u_spi_master/clock_cnt [31]),
+	.I3(\u_spi_master/n295_10 ),
+	.F(\u_spi_master/n295_7 )
+);
+defparam \u_spi_master/n295_s2 .INIT=16'h7800;
+LUT4 \u_spi_master/n296_s2  (
+	.I0(\u_spi_master/n295_9 ),
+	.I1(\u_spi_master/n296_8 ),
+	.I2(\u_spi_master/clock_cnt [30]),
+	.I3(\u_spi_master/n295_10 ),
+	.F(\u_spi_master/n296_7 )
+);
+defparam \u_spi_master/n296_s2 .INIT=16'h7800;
+LUT4 \u_spi_master/n297_s2  (
+	.I0(\u_spi_master/n295_9 ),
+	.I1(\u_spi_master/n297_8 ),
+	.I2(\u_spi_master/clock_cnt [29]),
+	.I3(\u_spi_master/n295_10 ),
+	.F(\u_spi_master/n297_7 )
+);
+defparam \u_spi_master/n297_s2 .INIT=16'h7800;
+LUT4 \u_spi_master/n298_s2  (
+	.I0(\u_spi_master/n298_10 ),
+	.I1(\u_spi_master/n295_9 ),
+	.I2(\u_spi_master/clock_cnt [28]),
+	.I3(\u_spi_master/n295_10 ),
+	.F(\u_spi_master/n298_7 )
+);
+defparam \u_spi_master/n298_s2 .INIT=16'h7800;
+LUT4 \u_spi_master/n299_s2  (
+	.I0(\u_spi_master/n299_10 ),
+	.I1(\u_spi_master/n295_9 ),
+	.I2(\u_spi_master/clock_cnt [27]),
+	.I3(\u_spi_master/n295_10 ),
+	.F(\u_spi_master/n299_7 )
+);
+defparam \u_spi_master/n299_s2 .INIT=16'h7800;
+LUT4 \u_spi_master/n300_s2  (
+	.I0(\u_spi_master/n300_8 ),
+	.I1(\u_spi_master/n295_9 ),
+	.I2(\u_spi_master/clock_cnt [26]),
+	.I3(\u_spi_master/n295_10 ),
+	.F(\u_spi_master/n300_7 )
+);
+defparam \u_spi_master/n300_s2 .INIT=16'h7800;
+LUT4 \u_spi_master/n301_s2  (
+	.I0(\u_spi_master/clock_cnt [24]),
+	.I1(\u_spi_master/n295_9 ),
+	.I2(\u_spi_master/clock_cnt [25]),
+	.I3(\u_spi_master/n295_10 ),
+	.F(\u_spi_master/n301_7 )
+);
+defparam \u_spi_master/n301_s2 .INIT=16'h7800;
+LUT3 \u_spi_master/n302_s2  (
+	.I0(\u_spi_master/clock_cnt [24]),
+	.I1(\u_spi_master/n295_9 ),
+	.I2(\u_spi_master/n295_10 ),
+	.F(\u_spi_master/n302_7 )
+);
+defparam \u_spi_master/n302_s2 .INIT=8'h60;
+LUT4 \u_spi_master/n303_s2  (
+	.I0(\u_spi_master/clock_cnt [22]),
+	.I1(\u_spi_master/n303_8 ),
+	.I2(\u_spi_master/clock_cnt [23]),
+	.I3(\u_spi_master/n295_10 ),
+	.F(\u_spi_master/n303_7 )
+);
+defparam \u_spi_master/n303_s2 .INIT=16'h7800;
+LUT3 \u_spi_master/n304_s2  (
+	.I0(\u_spi_master/clock_cnt [22]),
+	.I1(\u_spi_master/n303_8 ),
+	.I2(\u_spi_master/n295_10 ),
+	.F(\u_spi_master/n304_7 )
+);
+defparam \u_spi_master/n304_s2 .INIT=8'h60;
+LUT4 \u_spi_master/n305_s2  (
+	.I0(\u_spi_master/n305_8 ),
+	.I1(\u_spi_master/n305_11 ),
+	.I2(\u_spi_master/clock_cnt [21]),
+	.I3(\u_spi_master/n295_10 ),
+	.F(\u_spi_master/n305_7 )
+);
+defparam \u_spi_master/n305_s2 .INIT=16'h7800;
+LUT4 \u_spi_master/n306_s2  (
+	.I0(\u_spi_master/n306_8 ),
+	.I1(\u_spi_master/n305_11 ),
+	.I2(\u_spi_master/clock_cnt [20]),
+	.I3(\u_spi_master/n295_10 ),
+	.F(\u_spi_master/n306_7 )
+);
+defparam \u_spi_master/n306_s2 .INIT=16'h7800;
+LUT4 \u_spi_master/n307_s2  (
+	.I0(\u_spi_master/clock_cnt [18]),
+	.I1(\u_spi_master/n305_11 ),
+	.I2(\u_spi_master/clock_cnt [19]),
+	.I3(\u_spi_master/n295_10 ),
+	.F(\u_spi_master/n307_7 )
+);
+defparam \u_spi_master/n307_s2 .INIT=16'h7800;
+LUT3 \u_spi_master/n308_s2  (
+	.I0(\u_spi_master/clock_cnt [18]),
+	.I1(\u_spi_master/n305_11 ),
+	.I2(\u_spi_master/n295_10 ),
+	.F(\u_spi_master/n308_7 )
+);
+defparam \u_spi_master/n308_s2 .INIT=8'h60;
+LUT4 \u_spi_master/n309_s2  (
+	.I0(\u_spi_master/n309_8 ),
+	.I1(\u_spi_master/n309_9 ),
+	.I2(\u_spi_master/clock_cnt [17]),
+	.I3(\u_spi_master/n295_10 ),
+	.F(\u_spi_master/n309_7 )
+);
+defparam \u_spi_master/n309_s2 .INIT=16'h7800;
+LUT4 \u_spi_master/n310_s2  (
+	.I0(\u_spi_master/clock_cnt [15]),
+	.I1(\u_spi_master/n310_8 ),
+	.I2(\u_spi_master/clock_cnt [16]),
+	.I3(\u_spi_master/n295_10 ),
+	.F(\u_spi_master/n310_7 )
+);
+defparam \u_spi_master/n310_s2 .INIT=16'h7800;
+LUT3 \u_spi_master/n311_s2  (
+	.I0(\u_spi_master/clock_cnt [15]),
+	.I1(\u_spi_master/n310_8 ),
+	.I2(\u_spi_master/n295_10 ),
+	.F(\u_spi_master/n311_7 )
+);
+defparam \u_spi_master/n311_s2 .INIT=8'h60;
+LUT4 \u_spi_master/n312_s2  (
+	.I0(\u_spi_master/clock_cnt [13]),
+	.I1(\u_spi_master/n309_9 ),
+	.I2(\u_spi_master/clock_cnt [14]),
+	.I3(\u_spi_master/n295_10 ),
+	.F(\u_spi_master/n312_7 )
+);
+defparam \u_spi_master/n312_s2 .INIT=16'h7800;
+LUT3 \u_spi_master/n313_s2  (
+	.I0(\u_spi_master/clock_cnt [13]),
+	.I1(\u_spi_master/n309_9 ),
+	.I2(\u_spi_master/n295_10 ),
+	.F(\u_spi_master/n313_7 )
+);
+defparam \u_spi_master/n313_s2 .INIT=8'h60;
+LUT4 \u_spi_master/n314_s2  (
+	.I0(\u_spi_master/n314_8 ),
+	.I1(\u_spi_master/n314_11 ),
+	.I2(\u_spi_master/clock_cnt [12]),
+	.I3(\u_spi_master/n295_10 ),
+	.F(\u_spi_master/n314_7 )
+);
+defparam \u_spi_master/n314_s2 .INIT=16'h7800;
+LUT4 \u_spi_master/n315_s2  (
+	.I0(\u_spi_master/clock_cnt [10]),
+	.I1(\u_spi_master/n314_11 ),
+	.I2(\u_spi_master/clock_cnt [11]),
+	.I3(\u_spi_master/n295_10 ),
+	.F(\u_spi_master/n315_7 )
+);
+defparam \u_spi_master/n315_s2 .INIT=16'h7800;
+LUT3 \u_spi_master/n316_s2  (
+	.I0(\u_spi_master/clock_cnt [10]),
+	.I1(\u_spi_master/n314_11 ),
+	.I2(\u_spi_master/n295_10 ),
+	.F(\u_spi_master/n316_7 )
+);
+defparam \u_spi_master/n316_s2 .INIT=8'h60;
+LUT4 \u_spi_master/n317_s2  (
+	.I0(\u_spi_master/clock_cnt [8]),
+	.I1(\u_spi_master/n317_8 ),
+	.I2(\u_spi_master/clock_cnt [9]),
+	.I3(\u_spi_master/n295_10 ),
+	.F(\u_spi_master/n317_7 )
+);
+defparam \u_spi_master/n317_s2 .INIT=16'h7800;
+LUT4 \u_spi_master/n319_s2  (
+	.I0(\u_spi_master/clock_cnt [6]),
+	.I1(\u_spi_master/n319_11 ),
+	.I2(\u_spi_master/clock_cnt [7]),
+	.I3(\u_spi_master/n295_10 ),
+	.F(\u_spi_master/n319_7 )
+);
+defparam \u_spi_master/n319_s2 .INIT=16'h7800;
+LUT3 \u_spi_master/n320_s2  (
+	.I0(\u_spi_master/clock_cnt [6]),
+	.I1(\u_spi_master/n319_11 ),
+	.I2(\u_spi_master/n295_10 ),
+	.F(\u_spi_master/n320_7 )
+);
+defparam \u_spi_master/n320_s2 .INIT=8'h60;
+LUT4 \u_spi_master/n321_s2  (
+	.I0(\u_spi_master/clock_cnt [4]),
+	.I1(\u_spi_master/n321_8 ),
+	.I2(\u_spi_master/clock_cnt [5]),
+	.I3(\u_spi_master/n295_10 ),
+	.F(\u_spi_master/n321_7 )
+);
+defparam \u_spi_master/n321_s2 .INIT=16'h7800;
+LUT3 \u_spi_master/n322_s2  (
+	.I0(\u_spi_master/clock_cnt [4]),
+	.I1(\u_spi_master/n321_8 ),
+	.I2(\u_spi_master/n295_10 ),
+	.F(\u_spi_master/n322_7 )
+);
+defparam \u_spi_master/n322_s2 .INIT=8'h60;
+LUT3 \u_spi_master/n323_s2  (
+	.I0(\u_spi_master/n323_8 ),
+	.I1(\u_spi_master/clock_cnt [3]),
+	.I2(\u_spi_master/n295_10 ),
+	.F(\u_spi_master/n323_7 )
+);
+defparam \u_spi_master/n323_s2 .INIT=8'h60;
+LUT4 \u_spi_master/n324_s2  (
+	.I0(\u_spi_master/clock_cnt [0]),
+	.I1(\u_spi_master/clock_cnt [1]),
+	.I2(\u_spi_master/clock_cnt [2]),
+	.I3(\u_spi_master/n295_10 ),
+	.F(\u_spi_master/n324_7 )
+);
+defparam \u_spi_master/n324_s2 .INIT=16'h7800;
+LUT3 \u_spi_master/n325_s2  (
+	.I0(\u_spi_master/clock_cnt [0]),
+	.I1(\u_spi_master/clock_cnt [1]),
+	.I2(\u_spi_master/n295_10 ),
+	.F(\u_spi_master/n325_7 )
+);
+defparam \u_spi_master/n325_s2 .INIT=8'h60;
+LUT2 \u_spi_master/n326_s3  (
+	.I0(\u_spi_master/clock_cnt [0]),
+	.I1(\u_spi_master/n295_10 ),
+	.F(\u_spi_master/n326_8 )
+);
+defparam \u_spi_master/n326_s3 .INIT=4'h4;
+LUT3 \u_spi_master/n186_s1  (
+	.I0(\u_spi_master/reg_control [7]),
+	.I1(\u_spi_master/n186_7 ),
+	.I2(\u_spi_master/reg_ssmask [0]),
+	.F(\u_spi_master/n186_6 )
+);
+defparam \u_spi_master/n186_s1 .INIT=8'h4F;
+LUT4 \u_spi_master/O_SPI_INT_d_s0  (
+	.I0(\u_spi_master/reg_control [0]),
+	.I1(\u_spi_master/reg_roe ),
+	.I2(\u_spi_master/reg_toe ),
+	.I3(\u_spi_master/reg_control [1]),
+	.F(\u_spi_master/O_SPI_INT_d_3 )
+);
+defparam \u_spi_master/O_SPI_INT_d_s0 .INIT=16'h0777;
+LUT4 \u_spi_master/O_SPI_INT_d_s1  (
+	.I0(\u_spi_master/reg_control [4]),
+	.I1(\u_spi_master/reg_rrdy ),
+	.I2(\u_spi_master/reg_control [3]),
+	.I3(\u_spi_master/reg_trdy ),
+	.F(\u_spi_master/O_SPI_INT_d_4 )
+);
+defparam \u_spi_master/O_SPI_INT_d_s1 .INIT=16'h0777;
+LUT3 \u_spi_master/n201_s2  (
+	.I0(\u_spi_master/n319_11 ),
+	.I1(\u_spi_master/n201_6 ),
+	.I2(\u_spi_master/n201_7 ),
+	.F(\u_spi_master/n201_5 )
+);
+defparam \u_spi_master/n201_s2 .INIT=8'h80;
+LUT3 \u_spi_master/n248_s1  (
+	.I0(\u_spi_master/n_status [2]),
+	.I1(\u_spi_master/n_status [1]),
+	.I2(\u_spi_master/n_status [0]),
+	.F(\u_spi_master/n248_4 )
+);
+defparam \u_spi_master/n248_s1 .INIT=8'h40;
+LUT4 \u_spi_master/n614_s1  (
+	.I0(\u_spi_master/c_status [2]),
+	.I1(\u_spi_master/c_status [0]),
+	.I2(\u_spi_master/c_status [1]),
+	.I3(\u_spi_master/n248_4 ),
+	.F(\u_spi_master/n614_4 )
+);
+defparam \u_spi_master/n614_s1 .INIT=16'h1400;
+LUT3 \u_spi_master/n684_s1  (
+	.I0(\u_spi_master/c_status [0]),
+	.I1(\u_spi_master/c_status [1]),
+	.I2(\u_spi_master/c_status [2]),
+	.F(\u_spi_master/n684_4 )
+);
+defparam \u_spi_master/n684_s1 .INIT=8'h10;
+LUT4 \u_spi_master/n685_s1  (
+	.I0(I_WADDR[0]),
+	.I1(I_WADDR[2]),
+	.I2(I_WADDR[1]),
+	.I3(\u_spi_master/n685_5 ),
+	.F(\u_spi_master/n685_4 )
+);
+defparam \u_spi_master/n685_s1 .INIT=16'h1000;
+LUT2 \u_spi_master/n429_s14  (
+	.I0(\u_spi_master/c_status [2]),
+	.I1(\u_spi_master/c_status [1]),
+	.F(\u_spi_master/n429_26 )
+);
+defparam \u_spi_master/n429_s14 .INIT=4'h4;
+LUT3 \u_spi_master/n429_s15  (
+	.I0(\u_spi_master/n201_6 ),
+	.I1(\u_spi_master/n201_7 ),
+	.I2(\u_spi_master/n429_29 ),
+	.F(\u_spi_master/n429_27 )
+);
+defparam \u_spi_master/n429_s15 .INIT=8'h80;
+LUT4 \u_spi_master/n429_s16  (
+	.I0(\u_spi_master/n201_6 ),
+	.I1(\u_spi_master/n201_7 ),
+	.I2(\u_spi_master/n429_30 ),
+	.I3(\u_spi_master/n429_31 ),
+	.F(\u_spi_master/n429_28 )
+);
+defparam \u_spi_master/n429_s16 .INIT=16'h7F00;
+LUT4 \u_spi_master/n431_s11  (
+	.I0(\u_spi_master/n201_6 ),
+	.I1(\u_spi_master/n201_7 ),
+	.I2(\u_spi_master/n429_29 ),
+	.I3(\u_spi_master/n429_26 ),
+	.F(\u_spi_master/n431_17 )
+);
+defparam \u_spi_master/n431_s11 .INIT=16'h7F00;
+LUT4 \u_spi_master/n431_s12  (
+	.I0(\u_spi_master/n201_6 ),
+	.I1(\u_spi_master/n201_7 ),
+	.I2(\u_spi_master/n431_20 ),
+	.I3(\u_spi_master/c_status [0]),
+	.F(\u_spi_master/n431_18 )
+);
+defparam \u_spi_master/n431_s12 .INIT=16'h007F;
+LUT3 \u_spi_master/n431_s13  (
+	.I0(\u_spi_master/c_status [0]),
+	.I1(\u_spi_master/c_status [1]),
+	.I2(\u_spi_master/pending_data ),
+	.F(\u_spi_master/n431_19 )
+);
+defparam \u_spi_master/n431_s13 .INIT=8'h10;
+LUT4 \u_spi_master/data_cnt_5_s4  (
+	.I0(SCLK_MASTER),
+	.I1(\u_spi_master/c_status [0]),
+	.I2(\u_spi_master/c_status [2]),
+	.I3(\u_spi_master/c_status [1]),
+	.F(\u_spi_master/data_cnt_5_9 )
+);
+defparam \u_spi_master/data_cnt_5_s4 .INIT=16'hF43F;
+LUT4 \u_spi_master/reg_toe_s4  (
+	.I0(I_WDATA[3]),
+	.I1(\u_spi_master/reg_trdy ),
+	.I2(I_WADDR[0]),
+	.I3(I_WADDR[1]),
+	.F(\u_spi_master/reg_toe_9 )
+);
+defparam \u_spi_master/reg_toe_s4 .INIT=16'hF5CF;
+LUT4 \u_spi_master/reg_rrdy_s4  (
+	.I0(I_RADDR[1]),
+	.I1(I_RADDR[2]),
+	.I2(\u_spi_master/n685_4 ),
+	.I3(I_RX_EN),
+	.F(\u_spi_master/reg_rrdy_9 )
+);
+defparam \u_spi_master/reg_rrdy_s4 .INIT=16'h0100;
+LUT4 \u_spi_master/n542_s4  (
+	.I0(\u_spi_master/c_status [0]),
+	.I1(\u_spi_master/c_status [2]),
+	.I2(\u_spi_master/n542_10 ),
+	.I3(\u_spi_master/n537_8 ),
+	.F(\u_spi_master/n542_9 )
+);
+defparam \u_spi_master/n542_s4 .INIT=16'h0D0C;
+LUT3 \u_spi_master/n539_s3  (
+	.I0(\u_spi_master/data_cnt [0]),
+	.I1(\u_spi_master/data_cnt [1]),
+	.I2(\u_spi_master/data_cnt [2]),
+	.F(\u_spi_master/n539_8 )
+);
+defparam \u_spi_master/n539_s3 .INIT=8'h80;
+LUT3 \u_spi_master/n537_s3  (
+	.I0(\u_spi_master/data_cnt [3]),
+	.I1(\u_spi_master/data_cnt [4]),
+	.I2(\u_spi_master/n539_8 ),
+	.F(\u_spi_master/n537_8 )
+);
+defparam \u_spi_master/n537_s3 .INIT=8'h80;
+LUT2 \u_spi_master/reg_data_out_0_s2  (
+	.I0(I_RADDR[0]),
+	.I1(\u_spi_master/reg_ssmask [0]),
+	.F(\u_spi_master/reg_data_out_0_7 )
+);
+defparam \u_spi_master/reg_data_out_0_s2 .INIT=4'h4;
+LUT4 \u_spi_master/reg_data_out_0_s3  (
+	.I0(\u_spi_master/reg_txdata [0]),
+	.I1(\u_spi_master/reg_data_out_0_9 ),
+	.I2(I_RADDR[1]),
+	.I3(I_RADDR[0]),
+	.F(\u_spi_master/reg_data_out_0_8 )
+);
+defparam \u_spi_master/reg_data_out_0_s3 .INIT=16'h35F3;
+LUT4 \u_spi_master/reg_data_out_1_s2  (
+	.I0(\u_spi_master/reg_txdata [1]),
+	.I1(\u_spi_master/reg_control [1]),
+	.I2(I_RADDR[0]),
+	.I3(I_RADDR[1]),
+	.F(\u_spi_master/reg_data_out_1_7 )
+);
+defparam \u_spi_master/reg_data_out_1_s2 .INIT=16'h305F;
+LUT2 \u_spi_master/reg_data_out_1_s3  (
+	.I0(I_RADDR[2]),
+	.I1(I_RESETN),
+	.F(\u_spi_master/reg_data_out_1_8 )
+);
+defparam \u_spi_master/reg_data_out_1_s3 .INIT=4'h4;
+LUT4 \u_spi_master/reg_data_out_7_s2  (
+	.I0(\u_spi_master/reg_txdata [7]),
+	.I1(\u_spi_master/reg_rxdata [7]),
+	.I2(I_RADDR[1]),
+	.I3(I_RADDR[0]),
+	.F(\u_spi_master/reg_data_out_7_7 )
+);
+defparam \u_spi_master/reg_data_out_7_s2 .INIT=16'hF503;
+LUT4 \u_spi_master/reg_data_out_7_s3  (
+	.I0(\u_spi_master/reg_toe ),
+	.I1(\u_spi_master/reg_roe ),
+	.I2(\u_spi_master/reg_data_out_7_7 ),
+	.I3(I_RADDR[1]),
+	.F(\u_spi_master/reg_data_out_7_8 )
+);
+defparam \u_spi_master/reg_data_out_7_s3 .INIT=16'hFE0F;
+LUT4 \u_spi_master/n295_s3  (
+	.I0(\u_spi_master/clock_cnt [28]),
+	.I1(\u_spi_master/clock_cnt [29]),
+	.I2(\u_spi_master/clock_cnt [30]),
+	.I3(\u_spi_master/n298_10 ),
+	.F(\u_spi_master/n295_8 )
+);
+defparam \u_spi_master/n295_s3 .INIT=16'h8000;
+LUT4 \u_spi_master/n295_s4  (
+	.I0(\u_spi_master/n295_11 ),
+	.I1(\u_spi_master/n295_12 ),
+	.I2(\u_spi_master/n295_13 ),
+	.I3(\u_spi_master/n317_8 ),
+	.F(\u_spi_master/n295_9 )
+);
+defparam \u_spi_master/n295_s4 .INIT=16'h8000;
+LUT4 \u_spi_master/n295_s5  (
+	.I0(\u_spi_master/n319_11 ),
+	.I1(\u_spi_master/n201_6 ),
+	.I2(\u_spi_master/n201_7 ),
+	.I3(\u_spi_master/n295_14 ),
+	.F(\u_spi_master/n295_10 )
+);
+defparam \u_spi_master/n295_s5 .INIT=16'h007F;
+LUT3 \u_spi_master/n296_s3  (
+	.I0(\u_spi_master/clock_cnt [28]),
+	.I1(\u_spi_master/clock_cnt [29]),
+	.I2(\u_spi_master/n298_10 ),
+	.F(\u_spi_master/n296_8 )
+);
+defparam \u_spi_master/n296_s3 .INIT=8'h80;
+LUT2 \u_spi_master/n297_s3  (
+	.I0(\u_spi_master/clock_cnt [28]),
+	.I1(\u_spi_master/n298_10 ),
+	.F(\u_spi_master/n297_8 )
+);
+defparam \u_spi_master/n297_s3 .INIT=4'h8;
+LUT2 \u_spi_master/n300_s3  (
+	.I0(\u_spi_master/clock_cnt [24]),
+	.I1(\u_spi_master/clock_cnt [25]),
+	.F(\u_spi_master/n300_8 )
+);
+defparam \u_spi_master/n300_s3 .INIT=4'h8;
+LUT4 \u_spi_master/n303_s3  (
+	.I0(\u_spi_master/n303_11 ),
+	.I1(\u_spi_master/n295_12 ),
+	.I2(\u_spi_master/n295_13 ),
+	.I3(\u_spi_master/n317_8 ),
+	.F(\u_spi_master/n303_8 )
+);
+defparam \u_spi_master/n303_s3 .INIT=16'h8000;
+LUT3 \u_spi_master/n305_s3  (
+	.I0(\u_spi_master/clock_cnt [18]),
+	.I1(\u_spi_master/clock_cnt [19]),
+	.I2(\u_spi_master/clock_cnt [20]),
+	.F(\u_spi_master/n305_8 )
+);
+defparam \u_spi_master/n305_s3 .INIT=8'h80;
+LUT2 \u_spi_master/n306_s3  (
+	.I0(\u_spi_master/clock_cnt [18]),
+	.I1(\u_spi_master/clock_cnt [19]),
+	.F(\u_spi_master/n306_8 )
+);
+defparam \u_spi_master/n306_s3 .INIT=4'h8;
+LUT4 \u_spi_master/n309_s3  (
+	.I0(\u_spi_master/clock_cnt [13]),
+	.I1(\u_spi_master/clock_cnt [14]),
+	.I2(\u_spi_master/clock_cnt [15]),
+	.I3(\u_spi_master/clock_cnt [16]),
+	.F(\u_spi_master/n309_8 )
+);
+defparam \u_spi_master/n309_s3 .INIT=16'h8000;
+LUT4 \u_spi_master/n309_s4  (
+	.I0(\u_spi_master/n309_10 ),
+	.I1(\u_spi_master/n321_8 ),
+	.I2(\u_spi_master/n314_8 ),
+	.I3(\u_spi_master/n309_11 ),
+	.F(\u_spi_master/n309_9 )
+);
+defparam \u_spi_master/n309_s4 .INIT=16'h8000;
+LUT3 \u_spi_master/n310_s3  (
+	.I0(\u_spi_master/clock_cnt [13]),
+	.I1(\u_spi_master/clock_cnt [14]),
+	.I2(\u_spi_master/n309_9 ),
+	.F(\u_spi_master/n310_8 )
+);
+defparam \u_spi_master/n310_s3 .INIT=8'h80;
+LUT2 \u_spi_master/n314_s3  (
+	.I0(\u_spi_master/clock_cnt [10]),
+	.I1(\u_spi_master/clock_cnt [11]),
+	.F(\u_spi_master/n314_8 )
+);
+defparam \u_spi_master/n314_s3 .INIT=4'h8;
+LUT2 \u_spi_master/n317_s3  (
+	.I0(\u_spi_master/n321_8 ),
+	.I1(\u_spi_master/n309_11 ),
+	.F(\u_spi_master/n317_8 )
+);
+defparam \u_spi_master/n317_s3 .INIT=4'h8;
+LUT4 \u_spi_master/n321_s3  (
+	.I0(\u_spi_master/clock_cnt [0]),
+	.I1(\u_spi_master/clock_cnt [1]),
+	.I2(\u_spi_master/clock_cnt [2]),
+	.I3(\u_spi_master/clock_cnt [3]),
+	.F(\u_spi_master/n321_8 )
+);
+defparam \u_spi_master/n321_s3 .INIT=16'h8000;
+LUT3 \u_spi_master/n323_s3  (
+	.I0(\u_spi_master/clock_cnt [0]),
+	.I1(\u_spi_master/clock_cnt [1]),
+	.I2(\u_spi_master/clock_cnt [2]),
+	.F(\u_spi_master/n323_8 )
+);
+defparam \u_spi_master/n323_s3 .INIT=8'h80;
+LUT3 \u_spi_master/n186_s2  (
+	.I0(\u_spi_master/c_status [0]),
+	.I1(\u_spi_master/c_status [1]),
+	.I2(\u_spi_master/c_status [2]),
+	.F(\u_spi_master/n186_7 )
+);
+defparam \u_spi_master/n186_s2 .INIT=8'hE3;
+LUT4 \u_spi_master/n201_s3  (
+	.I0(\u_spi_master/clock_cnt [6]),
+	.I1(\u_spi_master/clock_cnt [7]),
+	.I2(\u_spi_master/n201_8 ),
+	.I3(\u_spi_master/n201_9 ),
+	.F(\u_spi_master/n201_6 )
+);
+defparam \u_spi_master/n201_s3 .INIT=16'h1000;
+LUT4 \u_spi_master/n201_s4  (
+	.I0(\u_spi_master/n201_10 ),
+	.I1(\u_spi_master/n201_11 ),
+	.I2(\u_spi_master/n201_12 ),
+	.I3(\u_spi_master/n201_13 ),
+	.F(\u_spi_master/n201_7 )
+);
+defparam \u_spi_master/n201_s4 .INIT=16'h8000;
+LUT2 \u_spi_master/n685_s2  (
+	.I0(I_TX_EN),
+	.I1(I_WDATA[2]),
+	.F(\u_spi_master/n685_5 )
+);
+defparam \u_spi_master/n685_s2 .INIT=4'h8;
+LUT4 \u_spi_master/n429_s17  (
+	.I0(\u_spi_master/n429_32 ),
+	.I1(\u_spi_master/n321_8 ),
+	.I2(\u_spi_master/n429_33 ),
+	.I3(\u_spi_master/n539_8 ),
+	.F(\u_spi_master/n429_29 )
+);
+defparam \u_spi_master/n429_s17 .INIT=16'h8000;
+LUT4 \u_spi_master/n429_s18  (
+	.I0(\u_spi_master/n319_9 ),
+	.I1(\u_spi_master/n321_8 ),
+	.I2(\u_spi_master/n429_33 ),
+	.I3(\u_spi_master/n429_34 ),
+	.F(\u_spi_master/n429_30 )
+);
+defparam \u_spi_master/n429_s18 .INIT=16'h8000;
+LUT2 \u_spi_master/n429_s19  (
+	.I0(\u_spi_master/c_status [1]),
+	.I1(\u_spi_master/c_status [2]),
+	.F(\u_spi_master/n429_31 )
+);
+defparam \u_spi_master/n429_s19 .INIT=4'h4;
+LUT4 \u_spi_master/n431_s14  (
+	.I0(\u_spi_master/n431_21 ),
+	.I1(\u_spi_master/n319_9 ),
+	.I2(\u_spi_master/n321_8 ),
+	.I3(\u_spi_master/n539_8 ),
+	.F(\u_spi_master/n431_20 )
+);
+defparam \u_spi_master/n431_s14 .INIT=16'h8000;
+LUT4 \u_spi_master/n542_s5  (
+	.I0(\u_spi_master/n429_33 ),
+	.I1(\u_spi_master/n429_34 ),
+	.I2(\u_spi_master/c_status [1]),
+	.I3(\u_spi_master/c_status [2]),
+	.F(\u_spi_master/n542_10 )
+);
+defparam \u_spi_master/n542_s5 .INIT=16'hF70F;
+LUT4 \u_spi_master/reg_data_out_0_s4  (
+	.I0(I_RADDR[2]),
+	.I1(\u_spi_master/reg_rxdata [0]),
+	.I2(\u_spi_master/reg_control [0]),
+	.I3(I_RADDR[1]),
+	.F(\u_spi_master/reg_data_out_0_9 )
+);
+defparam \u_spi_master/reg_data_out_0_s4 .INIT=16'hF0EE;
+LUT4 \u_spi_master/n295_s6  (
+	.I0(\u_spi_master/clock_cnt [21]),
+	.I1(\u_spi_master/clock_cnt [22]),
+	.I2(\u_spi_master/clock_cnt [23]),
+	.I3(\u_spi_master/n305_8 ),
+	.F(\u_spi_master/n295_11 )
+);
+defparam \u_spi_master/n295_s6 .INIT=16'h8000;
+LUT4 \u_spi_master/n295_s7  (
+	.I0(\u_spi_master/clock_cnt [8]),
+	.I1(\u_spi_master/clock_cnt [9]),
+	.I2(\u_spi_master/clock_cnt [12]),
+	.I3(\u_spi_master/n314_8 ),
+	.F(\u_spi_master/n295_12 )
+);
+defparam \u_spi_master/n295_s7 .INIT=16'h8000;
+LUT2 \u_spi_master/n295_s8  (
+	.I0(\u_spi_master/clock_cnt [17]),
+	.I1(\u_spi_master/n309_8 ),
+	.F(\u_spi_master/n295_13 )
+);
+defparam \u_spi_master/n295_s8 .INIT=4'h8;
+LUT3 \u_spi_master/n295_s9  (
+	.I0(\u_spi_master/n_status [0]),
+	.I1(\u_spi_master/n_status [1]),
+	.I2(\u_spi_master/n_status [2]),
+	.F(\u_spi_master/n295_14 )
+);
+defparam \u_spi_master/n295_s9 .INIT=8'h01;
+LUT3 \u_spi_master/n309_s5  (
+	.I0(\u_spi_master/clock_cnt [8]),
+	.I1(\u_spi_master/clock_cnt [9]),
+	.I2(\u_spi_master/clock_cnt [12]),
+	.F(\u_spi_master/n309_10 )
+);
+defparam \u_spi_master/n309_s5 .INIT=8'h80;
+LUT4 \u_spi_master/n309_s6  (
+	.I0(\u_spi_master/clock_cnt [4]),
+	.I1(\u_spi_master/clock_cnt [5]),
+	.I2(\u_spi_master/clock_cnt [6]),
+	.I3(\u_spi_master/clock_cnt [7]),
+	.F(\u_spi_master/n309_11 )
+);
+defparam \u_spi_master/n309_s6 .INIT=16'h8000;
+LUT2 \u_spi_master/n319_s4  (
+	.I0(\u_spi_master/clock_cnt [4]),
+	.I1(\u_spi_master/clock_cnt [5]),
+	.F(\u_spi_master/n319_9 )
+);
+defparam \u_spi_master/n319_s4 .INIT=4'h8;
+LUT4 \u_spi_master/n201_s5  (
+	.I0(\u_spi_master/clock_cnt [12]),
+	.I1(\u_spi_master/clock_cnt [13]),
+	.I2(\u_spi_master/clock_cnt [14]),
+	.I3(\u_spi_master/clock_cnt [15]),
+	.F(\u_spi_master/n201_8 )
+);
+defparam \u_spi_master/n201_s5 .INIT=16'h0001;
+LUT4 \u_spi_master/n201_s6  (
+	.I0(\u_spi_master/clock_cnt [8]),
+	.I1(\u_spi_master/clock_cnt [9]),
+	.I2(\u_spi_master/clock_cnt [10]),
+	.I3(\u_spi_master/clock_cnt [11]),
+	.F(\u_spi_master/n201_9 )
+);
+defparam \u_spi_master/n201_s6 .INIT=16'h0001;
+LUT4 \u_spi_master/n201_s7  (
+	.I0(\u_spi_master/clock_cnt [20]),
+	.I1(\u_spi_master/clock_cnt [21]),
+	.I2(\u_spi_master/clock_cnt [22]),
+	.I3(\u_spi_master/clock_cnt [23]),
+	.F(\u_spi_master/n201_10 )
+);
+defparam \u_spi_master/n201_s7 .INIT=16'h0001;
+LUT4 \u_spi_master/n201_s8  (
+	.I0(\u_spi_master/clock_cnt [28]),
+	.I1(\u_spi_master/clock_cnt [29]),
+	.I2(\u_spi_master/clock_cnt [30]),
+	.I3(\u_spi_master/clock_cnt [31]),
+	.F(\u_spi_master/n201_11 )
+);
+defparam \u_spi_master/n201_s8 .INIT=16'h0001;
+LUT4 \u_spi_master/n201_s9  (
+	.I0(\u_spi_master/clock_cnt [24]),
+	.I1(\u_spi_master/clock_cnt [25]),
+	.I2(\u_spi_master/clock_cnt [26]),
+	.I3(\u_spi_master/clock_cnt [27]),
+	.F(\u_spi_master/n201_12 )
+);
+defparam \u_spi_master/n201_s9 .INIT=16'h0001;
+LUT4 \u_spi_master/n201_s10  (
+	.I0(\u_spi_master/clock_cnt [16]),
+	.I1(\u_spi_master/clock_cnt [17]),
+	.I2(\u_spi_master/clock_cnt [18]),
+	.I3(\u_spi_master/clock_cnt [19]),
+	.F(\u_spi_master/n201_13 )
+);
+defparam \u_spi_master/n201_s10 .INIT=16'h0001;
+LUT4 \u_spi_master/n429_s20  (
+	.I0(\u_spi_master/data_cnt [5]),
+	.I1(\u_spi_master/clock_cnt [5]),
+	.I2(SCLK_MASTER),
+	.I3(\u_spi_master/clock_cnt [4]),
+	.F(\u_spi_master/n429_32 )
+);
+defparam \u_spi_master/n429_s20 .INIT=16'h4000;
+LUT3 \u_spi_master/n429_s21  (
+	.I0(\u_spi_master/data_cnt [3]),
+	.I1(\u_spi_master/data_cnt [4]),
+	.I2(\u_spi_master/c_status [0]),
+	.F(\u_spi_master/n429_33 )
+);
+defparam \u_spi_master/n429_s21 .INIT=8'h10;
+LUT4 \u_spi_master/n429_s22  (
+	.I0(\u_spi_master/data_cnt [0]),
+	.I1(\u_spi_master/data_cnt [1]),
+	.I2(\u_spi_master/data_cnt [2]),
+	.I3(\u_spi_master/data_cnt [5]),
+	.F(\u_spi_master/n429_34 )
+);
+defparam \u_spi_master/n429_s22 .INIT=16'h0100;
+LUT3 \u_spi_master/n431_s15  (
+	.I0(\u_spi_master/data_cnt [5]),
+	.I1(\u_spi_master/data_cnt [4]),
+	.I2(\u_spi_master/data_cnt [3]),
+	.F(\u_spi_master/n431_21 )
+);
+defparam \u_spi_master/n431_s15 .INIT=8'h40;
+LUT4 \u_spi_master/n650_s1  (
+	.I0(\u_spi_master/n201_15 ),
+	.I1(\u_spi_master/n_status [2]),
+	.I2(\u_spi_master/n_status [1]),
+	.I3(\u_spi_master/n_status [0]),
+	.F(\u_spi_master/n650_5 )
+);
+defparam \u_spi_master/n650_s1 .INIT=16'h1000;
+LUT4 \u_spi_master/n248_s2  (
+	.I0(\u_spi_master/n_status [2]),
+	.I1(\u_spi_master/n_status [1]),
+	.I2(\u_spi_master/n_status [0]),
+	.I3(\u_spi_master/n201_15 ),
+	.F(\u_spi_master/n248_6 )
+);
+defparam \u_spi_master/n248_s2 .INIT=16'hBF00;
+LUT3 \u_spi_master/n305_s5  (
+	.I0(\u_spi_master/clock_cnt [17]),
+	.I1(\u_spi_master/n309_8 ),
+	.I2(\u_spi_master/n309_9 ),
+	.F(\u_spi_master/n305_11 )
+);
+defparam \u_spi_master/n305_s5 .INIT=8'h80;
+LUT3 \u_spi_master/n299_s4  (
+	.I0(\u_spi_master/clock_cnt [26]),
+	.I1(\u_spi_master/clock_cnt [24]),
+	.I2(\u_spi_master/clock_cnt [25]),
+	.F(\u_spi_master/n299_10 )
+);
+defparam \u_spi_master/n299_s4 .INIT=8'h80;
+LUT4 \u_spi_master/n298_s4  (
+	.I0(\u_spi_master/clock_cnt [26]),
+	.I1(\u_spi_master/clock_cnt [27]),
+	.I2(\u_spi_master/clock_cnt [24]),
+	.I3(\u_spi_master/clock_cnt [25]),
+	.F(\u_spi_master/n298_10 )
+);
+defparam \u_spi_master/n298_s4 .INIT=16'h8000;
+LUT4 \u_spi_master/n303_s5  (
+	.I0(\u_spi_master/clock_cnt [21]),
+	.I1(\u_spi_master/clock_cnt [18]),
+	.I2(\u_spi_master/clock_cnt [19]),
+	.I3(\u_spi_master/clock_cnt [20]),
+	.F(\u_spi_master/n303_11 )
+);
+defparam \u_spi_master/n303_s5 .INIT=16'h8000;
+LUT3 \u_spi_master/n319_s5  (
+	.I0(\u_spi_master/clock_cnt [4]),
+	.I1(\u_spi_master/clock_cnt [5]),
+	.I2(\u_spi_master/n321_8 ),
+	.F(\u_spi_master/n319_11 )
+);
+defparam \u_spi_master/n319_s5 .INIT=8'h80;
+LUT3 \u_spi_master/n201_s11  (
+	.I0(\u_spi_master/c_status [0]),
+	.I1(\u_spi_master/c_status [2]),
+	.I2(\u_spi_master/c_status [1]),
+	.F(\u_spi_master/n201_15 )
+);
+defparam \u_spi_master/n201_s11 .INIT=8'h20;
+LUT4 \u_spi_master/n429_s23  (
+	.I0(\u_spi_master/c_status [2]),
+	.I1(\u_spi_master/c_status [1]),
+	.I2(\u_spi_master/n429_27 ),
+	.I3(\u_spi_master/n429_28 ),
+	.F(\u_spi_master/n429_36 )
+);
+defparam \u_spi_master/n429_s23 .INIT=16'hFF40;
+LUT4 \u_spi_master/n435_s6  (
+	.I0(\u_spi_master/n201_5 ),
+	.I1(\u_spi_master/c_status [0]),
+	.I2(\u_spi_master/c_status [1]),
+	.I3(\u_spi_master/c_status [2]),
+	.F(\u_spi_master/n435_13 )
+);
+defparam \u_spi_master/n435_s6 .INIT=16'hFEFF;
+LUT4 \u_spi_master/n684_s2  (
+	.I0(\u_spi_master/n201_5 ),
+	.I1(\u_spi_master/c_status [0]),
+	.I2(\u_spi_master/c_status [1]),
+	.I3(\u_spi_master/c_status [2]),
+	.F(\u_spi_master/n684_6 )
+);
+defparam \u_spi_master/n684_s2 .INIT=16'h0200;
+LUT4 \u_spi_master/n314_s5  (
+	.I0(\u_spi_master/clock_cnt [8]),
+	.I1(\u_spi_master/clock_cnt [9]),
+	.I2(\u_spi_master/n321_8 ),
+	.I3(\u_spi_master/n309_11 ),
+	.F(\u_spi_master/n314_11 )
+);
+defparam \u_spi_master/n314_s5 .INIT=16'h8000;
+LUT4 \u_spi_master/n318_s3  (
+	.I0(\u_spi_master/clock_cnt [8]),
+	.I1(\u_spi_master/n321_8 ),
+	.I2(\u_spi_master/n309_11 ),
+	.I3(\u_spi_master/n295_10 ),
+	.F(\u_spi_master/n318_9 )
+);
+defparam \u_spi_master/n318_s3 .INIT=16'h6A00;
+LUT3 \u_spi_master/reg_data_out_6_s2  (
+	.I0(\u_spi_master/n84_17 ),
+	.I1(I_RADDR[2]),
+	.I2(I_RESETN),
+	.F(\u_spi_master/reg_data_out [6])
+);
+defparam \u_spi_master/reg_data_out_6_s2 .INIT=8'h20;
+LUT3 \u_spi_master/reg_data_out_5_s2  (
+	.I0(\u_spi_master/n85_17 ),
+	.I1(I_RADDR[2]),
+	.I2(I_RESETN),
+	.F(\u_spi_master/reg_data_out [5])
+);
+defparam \u_spi_master/reg_data_out_5_s2 .INIT=8'h20;
+LUT3 \u_spi_master/reg_data_out_4_s2  (
+	.I0(\u_spi_master/n86_17 ),
+	.I1(I_RADDR[2]),
+	.I2(I_RESETN),
+	.F(\u_spi_master/reg_data_out [4])
+);
+defparam \u_spi_master/reg_data_out_4_s2 .INIT=8'h20;
+LUT3 \u_spi_master/reg_data_out_3_s2  (
+	.I0(\u_spi_master/n87_17 ),
+	.I1(I_RADDR[2]),
+	.I2(I_RESETN),
+	.F(\u_spi_master/reg_data_out [3])
+);
+defparam \u_spi_master/reg_data_out_3_s2 .INIT=8'h20;
+LUT3 \u_spi_master/reg_data_out_2_s2  (
+	.I0(\u_spi_master/n88_17 ),
+	.I1(I_RADDR[2]),
+	.I2(I_RESETN),
+	.F(\u_spi_master/reg_data_out [2])
+);
+defparam \u_spi_master/reg_data_out_2_s2 .INIT=8'h20;
+LUT4 \u_spi_master/data_cnt_5_s5  (
+	.I0(\u_spi_master/data_cnt_5_9 ),
+	.I1(\u_spi_master/n319_11 ),
+	.I2(\u_spi_master/n201_6 ),
+	.I3(\u_spi_master/n201_7 ),
+	.F(\u_spi_master/data_cnt_5_11 )
+);
+defparam \u_spi_master/data_cnt_5_s5 .INIT=16'h4000;
+LUT4 \u_spi_master/n201_s12  (
+	.I0(\u_spi_master/n201_15 ),
+	.I1(\u_spi_master/n319_11 ),
+	.I2(\u_spi_master/n201_6 ),
+	.I3(\u_spi_master/n201_7 ),
+	.F(\u_spi_master/n201_17 )
+);
+defparam \u_spi_master/n201_s12 .INIT=16'h8000;
+DFFCE \u_spi_master/reg_txdata_6_s0  (
+	.D(I_WDATA[6]),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/n813_4 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/reg_txdata [6])
+);
+defparam \u_spi_master/reg_txdata_6_s0 .INIT=1'b0;
+DFFCE \u_spi_master/reg_txdata_5_s0  (
+	.D(I_WDATA[5]),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/n813_4 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/reg_txdata [5])
+);
+defparam \u_spi_master/reg_txdata_5_s0 .INIT=1'b0;
+DFFCE \u_spi_master/reg_txdata_4_s0  (
+	.D(I_WDATA[4]),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/n813_4 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/reg_txdata [4])
+);
+defparam \u_spi_master/reg_txdata_4_s0 .INIT=1'b0;
+DFFCE \u_spi_master/reg_txdata_3_s0  (
+	.D(I_WDATA[3]),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/n813_4 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/reg_txdata [3])
+);
+defparam \u_spi_master/reg_txdata_3_s0 .INIT=1'b0;
+DFFCE \u_spi_master/reg_txdata_2_s0  (
+	.D(I_WDATA[2]),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/n813_4 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/reg_txdata [2])
+);
+defparam \u_spi_master/reg_txdata_2_s0 .INIT=1'b0;
+DFFCE \u_spi_master/reg_txdata_1_s0  (
+	.D(I_WDATA[1]),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/n813_4 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/reg_txdata [1])
+);
+defparam \u_spi_master/reg_txdata_1_s0 .INIT=1'b0;
+DFFCE \u_spi_master/reg_txdata_0_s0  (
+	.D(I_WDATA[0]),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/n813_4 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/reg_txdata [0])
+);
+defparam \u_spi_master/reg_txdata_0_s0 .INIT=1'b0;
+DFFCE \u_spi_master/reg_control_7_s0  (
+	.D(I_WDATA[7]),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/n820_3 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/reg_control [7])
+);
+defparam \u_spi_master/reg_control_7_s0 .INIT=1'b0;
+DFFCE \u_spi_master/reg_control_6_s0  (
+	.D(I_WDATA[6]),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/n820_3 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/reg_control [6])
+);
+defparam \u_spi_master/reg_control_6_s0 .INIT=1'b0;
+DFFCE \u_spi_master/reg_control_5_s0  (
+	.D(I_WDATA[5]),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/n820_3 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/reg_control [5])
+);
+defparam \u_spi_master/reg_control_5_s0 .INIT=1'b0;
+DFFCE \u_spi_master/reg_control_4_s0  (
+	.D(I_WDATA[4]),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/n820_3 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/reg_control [4])
+);
+defparam \u_spi_master/reg_control_4_s0 .INIT=1'b0;
+DFFCE \u_spi_master/reg_control_3_s0  (
+	.D(I_WDATA[3]),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/n820_3 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/reg_control [3])
+);
+defparam \u_spi_master/reg_control_3_s0 .INIT=1'b0;
+DFFCE \u_spi_master/reg_control_2_s0  (
+	.D(I_WDATA[2]),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/n820_3 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/reg_control [2])
+);
+defparam \u_spi_master/reg_control_2_s0 .INIT=1'b0;
+DFFCE \u_spi_master/reg_control_1_s0  (
+	.D(I_WDATA[1]),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/n820_3 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/reg_control [1])
+);
+defparam \u_spi_master/reg_control_1_s0 .INIT=1'b0;
+DFFCE \u_spi_master/reg_control_0_s0  (
+	.D(I_WDATA[0]),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/n820_3 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/reg_control [0])
+);
+defparam \u_spi_master/reg_control_0_s0 .INIT=1'b0;
+DFFCE \u_spi_master/reg_ssmask_0_s0  (
+	.D(I_WDATA[0]),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/n828_3 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/reg_ssmask [0])
+);
+defparam \u_spi_master/reg_ssmask_0_s0 .INIT=1'b0;
+DFFCE \u_spi_master/rdata_7_s0  (
+	.D(\u_spi_master/reg_data_out [7]),
+	.CLK(I_CLK),
+	.CE(I_RX_EN),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(O_RDATA[7])
+);
+defparam \u_spi_master/rdata_7_s0 .INIT=1'b0;
+DFFCE \u_spi_master/rdata_6_s0  (
+	.D(\u_spi_master/reg_data_out [6]),
+	.CLK(I_CLK),
+	.CE(I_RX_EN),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(O_RDATA[6])
+);
+defparam \u_spi_master/rdata_6_s0 .INIT=1'b0;
+DFFCE \u_spi_master/rdata_5_s0  (
+	.D(\u_spi_master/reg_data_out [5]),
+	.CLK(I_CLK),
+	.CE(I_RX_EN),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(O_RDATA[5])
+);
+defparam \u_spi_master/rdata_5_s0 .INIT=1'b0;
+DFFCE \u_spi_master/rdata_4_s0  (
+	.D(\u_spi_master/reg_data_out [4]),
+	.CLK(I_CLK),
+	.CE(I_RX_EN),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(O_RDATA[4])
+);
+defparam \u_spi_master/rdata_4_s0 .INIT=1'b0;
+DFFCE \u_spi_master/rdata_3_s0  (
+	.D(\u_spi_master/reg_data_out [3]),
+	.CLK(I_CLK),
+	.CE(I_RX_EN),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(O_RDATA[3])
+);
+defparam \u_spi_master/rdata_3_s0 .INIT=1'b0;
+DFFCE \u_spi_master/rdata_2_s0  (
+	.D(\u_spi_master/reg_data_out [2]),
+	.CLK(I_CLK),
+	.CE(I_RX_EN),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(O_RDATA[2])
+);
+defparam \u_spi_master/rdata_2_s0 .INIT=1'b0;
+DFFCE \u_spi_master/rdata_1_s0  (
+	.D(\u_spi_master/reg_data_out [1]),
+	.CLK(I_CLK),
+	.CE(I_RX_EN),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(O_RDATA[1])
+);
+defparam \u_spi_master/rdata_1_s0 .INIT=1'b0;
+DFFCE \u_spi_master/rdata_0_s0  (
+	.D(\u_spi_master/reg_data_out [0]),
+	.CLK(I_CLK),
+	.CE(I_RX_EN),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(O_RDATA[0])
+);
+defparam \u_spi_master/rdata_0_s0 .INIT=1'b0;
+DFFCE \u_spi_master/reg_rxdata_7_s0  (
+	.D(\u_spi_master/rx_shift_data [7]),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/rx_latch_flag ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/reg_rxdata [7])
+);
+defparam \u_spi_master/reg_rxdata_7_s0 .INIT=1'b0;
+DFFCE \u_spi_master/reg_rxdata_6_s0  (
+	.D(\u_spi_master/rx_shift_data [6]),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/rx_latch_flag ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/reg_rxdata [6])
+);
+defparam \u_spi_master/reg_rxdata_6_s0 .INIT=1'b0;
+DFFCE \u_spi_master/reg_rxdata_5_s0  (
+	.D(\u_spi_master/rx_shift_data [5]),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/rx_latch_flag ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/reg_rxdata [5])
+);
+defparam \u_spi_master/reg_rxdata_5_s0 .INIT=1'b0;
+DFFCE \u_spi_master/reg_rxdata_4_s0  (
+	.D(\u_spi_master/rx_shift_data [4]),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/rx_latch_flag ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/reg_rxdata [4])
+);
+defparam \u_spi_master/reg_rxdata_4_s0 .INIT=1'b0;
+DFFCE \u_spi_master/reg_rxdata_3_s0  (
+	.D(\u_spi_master/rx_shift_data [3]),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/rx_latch_flag ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/reg_rxdata [3])
+);
+defparam \u_spi_master/reg_rxdata_3_s0 .INIT=1'b0;
+DFFCE \u_spi_master/reg_rxdata_2_s0  (
+	.D(\u_spi_master/rx_shift_data [2]),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/rx_latch_flag ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/reg_rxdata [2])
+);
+defparam \u_spi_master/reg_rxdata_2_s0 .INIT=1'b0;
+DFFCE \u_spi_master/reg_rxdata_1_s0  (
+	.D(\u_spi_master/rx_shift_data [1]),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/rx_latch_flag ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/reg_rxdata [1])
+);
+defparam \u_spi_master/reg_rxdata_1_s0 .INIT=1'b0;
+DFFCE \u_spi_master/reg_rxdata_0_s0  (
+	.D(\u_spi_master/rx_shift_data [0]),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/rx_latch_flag ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/reg_rxdata [0])
+);
+defparam \u_spi_master/reg_rxdata_0_s0 .INIT=1'b0;
+DFFCE \u_spi_master/rx_shift_data_7_s0  (
+	.D(\u_spi_master/rx_shift_data [6]),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/n220_3 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/rx_shift_data [7])
+);
+defparam \u_spi_master/rx_shift_data_7_s0 .INIT=1'b0;
+DFFCE \u_spi_master/rx_shift_data_6_s0  (
+	.D(\u_spi_master/rx_shift_data [5]),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/n220_3 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/rx_shift_data [6])
+);
+defparam \u_spi_master/rx_shift_data_6_s0 .INIT=1'b0;
+DFFCE \u_spi_master/rx_shift_data_5_s0  (
+	.D(\u_spi_master/rx_shift_data [4]),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/n220_3 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/rx_shift_data [5])
+);
+defparam \u_spi_master/rx_shift_data_5_s0 .INIT=1'b0;
+DFFCE \u_spi_master/rx_shift_data_4_s0  (
+	.D(\u_spi_master/rx_shift_data [3]),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/n220_3 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/rx_shift_data [4])
+);
+defparam \u_spi_master/rx_shift_data_4_s0 .INIT=1'b0;
+DFFCE \u_spi_master/rx_shift_data_3_s0  (
+	.D(\u_spi_master/rx_shift_data [2]),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/n220_3 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/rx_shift_data [3])
+);
+defparam \u_spi_master/rx_shift_data_3_s0 .INIT=1'b0;
+DFFCE \u_spi_master/rx_shift_data_2_s0  (
+	.D(\u_spi_master/rx_shift_data [1]),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/n220_3 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/rx_shift_data [2])
+);
+defparam \u_spi_master/rx_shift_data_2_s0 .INIT=1'b0;
+DFFCE \u_spi_master/rx_shift_data_1_s0  (
+	.D(\u_spi_master/rx_shift_data [0]),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/n220_3 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/rx_shift_data [1])
+);
+defparam \u_spi_master/rx_shift_data_1_s0 .INIT=1'b0;
+DFFCE \u_spi_master/rx_shift_data_0_s0  (
+	.D(MISO_MASTER),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/n220_3 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/rx_shift_data [0])
+);
+defparam \u_spi_master/rx_shift_data_0_s0 .INIT=1'b0;
+DFFC \u_spi_master/rx_latch_flag_s0  (
+	.D(\u_spi_master/n248_6 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/rx_latch_flag )
+);
+defparam \u_spi_master/rx_latch_flag_s0 .INIT=1'b0;
+DFFC \u_spi_master/clock_cnt_31_s0  (
+	.D(\u_spi_master/n295_7 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/clock_cnt [31])
+);
+defparam \u_spi_master/clock_cnt_31_s0 .INIT=1'b0;
+DFFC \u_spi_master/clock_cnt_30_s0  (
+	.D(\u_spi_master/n296_7 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/clock_cnt [30])
+);
+defparam \u_spi_master/clock_cnt_30_s0 .INIT=1'b0;
+DFFC \u_spi_master/clock_cnt_29_s0  (
+	.D(\u_spi_master/n297_7 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/clock_cnt [29])
+);
+defparam \u_spi_master/clock_cnt_29_s0 .INIT=1'b0;
+DFFC \u_spi_master/clock_cnt_28_s0  (
+	.D(\u_spi_master/n298_7 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/clock_cnt [28])
+);
+defparam \u_spi_master/clock_cnt_28_s0 .INIT=1'b0;
+DFFC \u_spi_master/clock_cnt_27_s0  (
+	.D(\u_spi_master/n299_7 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/clock_cnt [27])
+);
+defparam \u_spi_master/clock_cnt_27_s0 .INIT=1'b0;
+DFFC \u_spi_master/clock_cnt_26_s0  (
+	.D(\u_spi_master/n300_7 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/clock_cnt [26])
+);
+defparam \u_spi_master/clock_cnt_26_s0 .INIT=1'b0;
+DFFC \u_spi_master/clock_cnt_25_s0  (
+	.D(\u_spi_master/n301_7 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/clock_cnt [25])
+);
+defparam \u_spi_master/clock_cnt_25_s0 .INIT=1'b0;
+DFFC \u_spi_master/clock_cnt_24_s0  (
+	.D(\u_spi_master/n302_7 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/clock_cnt [24])
+);
+defparam \u_spi_master/clock_cnt_24_s0 .INIT=1'b0;
+DFFC \u_spi_master/clock_cnt_23_s0  (
+	.D(\u_spi_master/n303_7 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/clock_cnt [23])
+);
+defparam \u_spi_master/clock_cnt_23_s0 .INIT=1'b0;
+DFFC \u_spi_master/clock_cnt_22_s0  (
+	.D(\u_spi_master/n304_7 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/clock_cnt [22])
+);
+defparam \u_spi_master/clock_cnt_22_s0 .INIT=1'b0;
+DFFC \u_spi_master/clock_cnt_21_s0  (
+	.D(\u_spi_master/n305_7 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/clock_cnt [21])
+);
+defparam \u_spi_master/clock_cnt_21_s0 .INIT=1'b0;
+DFFC \u_spi_master/clock_cnt_20_s0  (
+	.D(\u_spi_master/n306_7 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/clock_cnt [20])
+);
+defparam \u_spi_master/clock_cnt_20_s0 .INIT=1'b0;
+DFFC \u_spi_master/clock_cnt_19_s0  (
+	.D(\u_spi_master/n307_7 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/clock_cnt [19])
+);
+defparam \u_spi_master/clock_cnt_19_s0 .INIT=1'b0;
+DFFC \u_spi_master/clock_cnt_18_s0  (
+	.D(\u_spi_master/n308_7 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/clock_cnt [18])
+);
+defparam \u_spi_master/clock_cnt_18_s0 .INIT=1'b0;
+DFFC \u_spi_master/clock_cnt_17_s0  (
+	.D(\u_spi_master/n309_7 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/clock_cnt [17])
+);
+defparam \u_spi_master/clock_cnt_17_s0 .INIT=1'b0;
+DFFC \u_spi_master/clock_cnt_16_s0  (
+	.D(\u_spi_master/n310_7 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/clock_cnt [16])
+);
+defparam \u_spi_master/clock_cnt_16_s0 .INIT=1'b0;
+DFFC \u_spi_master/clock_cnt_15_s0  (
+	.D(\u_spi_master/n311_7 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/clock_cnt [15])
+);
+defparam \u_spi_master/clock_cnt_15_s0 .INIT=1'b0;
+DFFC \u_spi_master/clock_cnt_14_s0  (
+	.D(\u_spi_master/n312_7 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/clock_cnt [14])
+);
+defparam \u_spi_master/clock_cnt_14_s0 .INIT=1'b0;
+DFFC \u_spi_master/clock_cnt_13_s0  (
+	.D(\u_spi_master/n313_7 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/clock_cnt [13])
+);
+defparam \u_spi_master/clock_cnt_13_s0 .INIT=1'b0;
+DFFC \u_spi_master/clock_cnt_12_s0  (
+	.D(\u_spi_master/n314_7 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/clock_cnt [12])
+);
+defparam \u_spi_master/clock_cnt_12_s0 .INIT=1'b0;
+DFFC \u_spi_master/clock_cnt_11_s0  (
+	.D(\u_spi_master/n315_7 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/clock_cnt [11])
+);
+defparam \u_spi_master/clock_cnt_11_s0 .INIT=1'b0;
+DFFC \u_spi_master/clock_cnt_10_s0  (
+	.D(\u_spi_master/n316_7 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/clock_cnt [10])
+);
+defparam \u_spi_master/clock_cnt_10_s0 .INIT=1'b0;
+DFFC \u_spi_master/clock_cnt_9_s0  (
+	.D(\u_spi_master/n317_7 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/clock_cnt [9])
+);
+defparam \u_spi_master/clock_cnt_9_s0 .INIT=1'b0;
+DFFC \u_spi_master/clock_cnt_8_s0  (
+	.D(\u_spi_master/n318_9 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/clock_cnt [8])
+);
+defparam \u_spi_master/clock_cnt_8_s0 .INIT=1'b0;
+DFFC \u_spi_master/clock_cnt_7_s0  (
+	.D(\u_spi_master/n319_7 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/clock_cnt [7])
+);
+defparam \u_spi_master/clock_cnt_7_s0 .INIT=1'b0;
+DFFC \u_spi_master/clock_cnt_6_s0  (
+	.D(\u_spi_master/n320_7 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/clock_cnt [6])
+);
+defparam \u_spi_master/clock_cnt_6_s0 .INIT=1'b0;
+DFFC \u_spi_master/clock_cnt_5_s0  (
+	.D(\u_spi_master/n321_7 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/clock_cnt [5])
+);
+defparam \u_spi_master/clock_cnt_5_s0 .INIT=1'b0;
+DFFC \u_spi_master/clock_cnt_4_s0  (
+	.D(\u_spi_master/n322_7 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/clock_cnt [4])
+);
+defparam \u_spi_master/clock_cnt_4_s0 .INIT=1'b0;
+DFFC \u_spi_master/clock_cnt_3_s0  (
+	.D(\u_spi_master/n323_7 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/clock_cnt [3])
+);
+defparam \u_spi_master/clock_cnt_3_s0 .INIT=1'b0;
+DFFC \u_spi_master/clock_cnt_2_s0  (
+	.D(\u_spi_master/n324_7 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/clock_cnt [2])
+);
+defparam \u_spi_master/clock_cnt_2_s0 .INIT=1'b0;
+DFFC \u_spi_master/clock_cnt_1_s0  (
+	.D(\u_spi_master/n325_7 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/clock_cnt [1])
+);
+defparam \u_spi_master/clock_cnt_1_s0 .INIT=1'b0;
+DFFC \u_spi_master/clock_cnt_0_s0  (
+	.D(\u_spi_master/n326_8 ),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/clock_cnt [0])
+);
+defparam \u_spi_master/clock_cnt_0_s0 .INIT=1'b0;
+DFFC \u_spi_master/c_status_2_s0  (
+	.D(\u_spi_master/n_status [2]),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/c_status [2])
+);
+defparam \u_spi_master/c_status_2_s0 .INIT=1'b0;
+DFFC \u_spi_master/c_status_1_s0  (
+	.D(\u_spi_master/n_status [1]),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/c_status [1])
+);
+defparam \u_spi_master/c_status_1_s0 .INIT=1'b0;
+DFFC \u_spi_master/c_status_0_s0  (
+	.D(\u_spi_master/n_status [0]),
+	.CLK(I_CLK),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/c_status [0])
+);
+defparam \u_spi_master/c_status_0_s0 .INIT=1'b0;
+DFFP \u_spi_master/reg_tmt_s0  (
+	.D(\u_spi_master/n705_5 ),
+	.CLK(I_CLK),
+	.PRESET(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/reg_tmt )
+);
+defparam \u_spi_master/reg_tmt_s0 .INIT=1'b1;
+DFFCE \u_spi_master/reg_txdata_7_s0  (
+	.D(I_WDATA[7]),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/n813_4 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/reg_txdata [7])
+);
+defparam \u_spi_master/reg_txdata_7_s0 .INIT=1'b0;
+DFFP \u_spi_master/SS_N_MASTER_0_s0  (
+	.D(\u_spi_master/n186_6 ),
+	.CLK(I_CLK),
+	.PRESET(\u_spi_master/n14_6 ),
+	.Q(SS_N_MASTER[0])
+);
+defparam \u_spi_master/SS_N_MASTER_0_s0 .INIT=1'b1;
+DLC \u_spi_master/n_status_2_s0  (
+	.D(\u_spi_master/n429_36 ),
+	.G(\u_spi_master/n435_13 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/n_status [2])
+);
+defparam \u_spi_master/n_status_2_s0 .INIT=1'b0;
+DLC \u_spi_master/n_status_1_s0  (
+	.D(\u_spi_master/n430_23 ),
+	.G(\u_spi_master/n435_13 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/n_status [1])
+);
+defparam \u_spi_master/n_status_1_s0 .INIT=1'b0;
+DLC \u_spi_master/n_status_0_s0  (
+	.D(\u_spi_master/n431_16 ),
+	.G(\u_spi_master/n435_13 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/n_status [0])
+);
+defparam \u_spi_master/n_status_0_s0 .INIT=1'b0;
+DFFCE \u_spi_master/pending_data_s1  (
+	.D(\u_spi_master/n813_4 ),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/pending_data_8 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/pending_data )
+);
+defparam \u_spi_master/pending_data_s1 .INIT=1'b0;
+DFFCE \u_spi_master/SCLK_MASTER_s1  (
+	.D(\u_spi_master/n203_5 ),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/n201_17 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(SCLK_MASTER)
+);
+defparam \u_spi_master/SCLK_MASTER_s1 .INIT=1'b0;
+DFFCE \u_spi_master/data_cnt_5_s1  (
+	.D(\u_spi_master/n537_7 ),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/data_cnt_5_11 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/data_cnt [5])
+);
+defparam \u_spi_master/data_cnt_5_s1 .INIT=1'b0;
+DFFCE \u_spi_master/data_cnt_4_s1  (
+	.D(\u_spi_master/n538_7 ),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/data_cnt_5_11 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/data_cnt [4])
+);
+defparam \u_spi_master/data_cnt_4_s1 .INIT=1'b0;
+DFFCE \u_spi_master/data_cnt_3_s1  (
+	.D(\u_spi_master/n539_7 ),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/data_cnt_5_11 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/data_cnt [3])
+);
+defparam \u_spi_master/data_cnt_3_s1 .INIT=1'b0;
+DFFCE \u_spi_master/data_cnt_2_s1  (
+	.D(\u_spi_master/n540_7 ),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/data_cnt_5_11 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/data_cnt [2])
+);
+defparam \u_spi_master/data_cnt_2_s1 .INIT=1'b0;
+DFFCE \u_spi_master/data_cnt_1_s1  (
+	.D(\u_spi_master/n541_7 ),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/data_cnt_5_11 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/data_cnt [1])
+);
+defparam \u_spi_master/data_cnt_1_s1 .INIT=1'b0;
+DFFCE \u_spi_master/data_cnt_0_s1  (
+	.D(\u_spi_master/n542_8 ),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/data_cnt_5_11 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/data_cnt [0])
+);
+defparam \u_spi_master/data_cnt_0_s1 .INIT=1'b0;
+DFFCE \u_spi_master/MOSI_MASTER_s1  (
+	.D(\u_spi_master/n614_3 ),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/MOSI_MASTER_5 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(MOSI_MASTER)
+);
+defparam \u_spi_master/MOSI_MASTER_s1 .INIT=1'b0;
+DFFCE \u_spi_master/tx_shift_data_7_s1  (
+	.D(\u_spi_master/n615_3 ),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/MOSI_MASTER_5 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/tx_shift_data [7])
+);
+defparam \u_spi_master/tx_shift_data_7_s1 .INIT=1'b0;
+DFFCE \u_spi_master/tx_shift_data_6_s1  (
+	.D(\u_spi_master/n616_3 ),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/MOSI_MASTER_5 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/tx_shift_data [6])
+);
+defparam \u_spi_master/tx_shift_data_6_s1 .INIT=1'b0;
+DFFCE \u_spi_master/tx_shift_data_5_s1  (
+	.D(\u_spi_master/n617_3 ),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/MOSI_MASTER_5 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/tx_shift_data [5])
+);
+defparam \u_spi_master/tx_shift_data_5_s1 .INIT=1'b0;
+DFFCE \u_spi_master/tx_shift_data_4_s1  (
+	.D(\u_spi_master/n618_3 ),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/MOSI_MASTER_5 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/tx_shift_data [4])
+);
+defparam \u_spi_master/tx_shift_data_4_s1 .INIT=1'b0;
+DFFCE \u_spi_master/tx_shift_data_3_s1  (
+	.D(\u_spi_master/n619_3 ),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/MOSI_MASTER_5 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/tx_shift_data [3])
+);
+defparam \u_spi_master/tx_shift_data_3_s1 .INIT=1'b0;
+DFFCE \u_spi_master/tx_shift_data_2_s1  (
+	.D(\u_spi_master/n620_3 ),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/MOSI_MASTER_5 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/tx_shift_data [2])
+);
+defparam \u_spi_master/tx_shift_data_2_s1 .INIT=1'b0;
+DFFCE \u_spi_master/tx_shift_data_1_s1  (
+	.D(\u_spi_master/n621_6 ),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/MOSI_MASTER_5 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/tx_shift_data [1])
+);
+defparam \u_spi_master/tx_shift_data_1_s1 .INIT=1'b0;
+DFFPE \u_spi_master/reg_trdy_s1  (
+	.D(\u_spi_master/n650_5 ),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/reg_trdy_8 ),
+	.PRESET(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/reg_trdy )
+);
+defparam \u_spi_master/reg_trdy_s1 .INIT=1'b1;
+DFFCE \u_spi_master/reg_toe_s1  (
+	.D(\u_spi_master/n664_3 ),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/reg_toe_8 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/reg_toe )
+);
+defparam \u_spi_master/reg_toe_s1 .INIT=1'b0;
+DFFCE \u_spi_master/reg_rrdy_s1  (
+	.D(\u_spi_master/n684_6 ),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/reg_rrdy_8 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/reg_rrdy )
+);
+defparam \u_spi_master/reg_rrdy_s1 .INIT=1'b0;
+DFFCE \u_spi_master/reg_roe_s1  (
+	.D(\u_spi_master/n684_6 ),
+	.CLK(I_CLK),
+	.CE(\u_spi_master/n685_3 ),
+	.CLEAR(\u_spi_master/n14_6 ),
+	.Q(\u_spi_master/reg_roe )
+);
+defparam \u_spi_master/reg_roe_s1 .INIT=1'b0;
+MUX2_LUT5 \u_spi_master/n84_s11  (
+	.I0(\u_spi_master/n84_14 ),
+	.I1(\u_spi_master/n84_15 ),
+	.S0(I_RADDR[1]),
+	.O(\u_spi_master/n84_17 )
+);
+MUX2_LUT5 \u_spi_master/n85_s11  (
+	.I0(\u_spi_master/n85_14 ),
+	.I1(\u_spi_master/n85_15 ),
+	.S0(I_RADDR[1]),
+	.O(\u_spi_master/n85_17 )
+);
+MUX2_LUT5 \u_spi_master/n86_s11  (
+	.I0(\u_spi_master/n86_14 ),
+	.I1(\u_spi_master/n86_15 ),
+	.S0(I_RADDR[1]),
+	.O(\u_spi_master/n86_17 )
+);
+MUX2_LUT5 \u_spi_master/n87_s11  (
+	.I0(\u_spi_master/n87_14 ),
+	.I1(\u_spi_master/n87_15 ),
+	.S0(I_RADDR[1]),
+	.O(\u_spi_master/n87_17 )
+);
+MUX2_LUT5 \u_spi_master/n88_s11  (
+	.I0(\u_spi_master/n88_14 ),
+	.I1(\u_spi_master/n88_15 ),
+	.S0(I_RADDR[1]),
+	.O(\u_spi_master/n88_17 )
+);
+INV \u_spi_master/n14_s2  (
+	.I(I_RESETN),
+	.O(\u_spi_master/n14_6 )
+);
+LUT1 \u_spi_master/n203_s2  (
+	.I0(SCLK_MASTER),
+	.F(\u_spi_master/n203_5 )
+);
+defparam \u_spi_master/n203_s2 .INIT=2'h1;
+endmodule
