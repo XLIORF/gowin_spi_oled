@@ -169,7 +169,7 @@ module oled_video_driver (
         // 上电延时
         ST_POWER_UP: begin
           delay_cnt <= delay_cnt + 1'b1;
-          if (delay_cnt > 16'd50000) begin
+          if (delay_cnt > 16'd5000) begin
             state     <= ST_OLED_RESET;
             delay_cnt <= 16'd0;
           end
@@ -182,10 +182,10 @@ module oled_video_driver (
             oled_res <= 1'b0;
           end
 
-          if (delay_cnt == 16'd40000) begin
+          if (delay_cnt == 16'd4000) begin
             oled_res <= 1'b1;
           end
-          if (delay_cnt == 16'd50000) begin
+          if (delay_cnt == 16'd5000) begin
             oled_res <= 1'b1;
             state    <= ST_SPI_CONFIG;
             delay_cnt <= 16'd0;
@@ -267,7 +267,7 @@ module oled_video_driver (
           video_rom_addr <= 10'd0;
           pixel_index    <= 10'd0;
           delay_cnt      <= delay_cnt + 1'b1;
-          if (delay_cnt > 16'd50000) begin  // cs多拉高一会试试
+          if (delay_cnt > 16'd1000) begin  // cs多拉高一会试试
             // 开始视频传输
             state     <= ST_VIDEO_CS_START;
             delay_cnt <= 16'd0;
