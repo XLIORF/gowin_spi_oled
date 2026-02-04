@@ -7,6 +7,7 @@
     <FileList>
         <File path="src/gowin_prom_ssd1306_cmd/gowin_prom_ssd1306_cmd.v" type="file.verilog" enable="1"/>
         <File path="src/gowin_prom_ssd1306_data/gowin_prom_ssd1306_data.v" type="file.verilog" enable="1"/>
+        <File path="src/oled_cmd_rom.sv" type="file.verilog" enable="1"/>
         <File path="src/oled_video_driver.sv" type="file.verilog" enable="1"/>
         <File path="src/spi_master/spi_master.v" type="file.verilog" enable="1"/>
         <File path="src/spi_oled.cst" type="file.cst" enable="1"/>

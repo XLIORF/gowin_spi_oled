@@ -87,13 +87,18 @@ module oled_video_driver (
   //==========================================================================
   // 存储器IP实例化
   //==========================================================================
-  Gowin_pROM_SSD1306_CMD ssd1306_cmd_instance (
-      .dout (init_rom_data),
-      .clk  (clk_pll),
-      .oce  (1'b1),
-      .ce   (1'b1),
-      .reset(~rst_n),
-      .ad   (init_rom_addr)
+  // Gowin_pROM_SSD1306_CMD ssd1306_cmd_instance (
+  //     .dout (init_rom_data),
+  //     .clk  (clk_pll),
+  //     .oce  (1'b1),
+  //     .ce   (1'b1),
+  //     .reset(~rst_n),
+  //     .ad   (init_rom_addr)
+  // );
+  oled_cmd_rom ssd1306_cmd_instance (
+      .clk (clk_pll),
+      .addr (init_rom_addr),
+      .odat (init_rom_data)
   );
 
   Gowin_pROM_SSD1306_Data ssd1306_data_instance (
