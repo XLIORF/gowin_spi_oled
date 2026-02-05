@@ -4,18 +4,23 @@
 //Tool Version: V1.9.11.03 Education
 //Part Number: GW1NSR-LV4CQN48PC6/I5
 //Device: GW1NSR-4C
-//Created Time: Tue Jan 27 16:42:13 2026
+//Created Time: Thu Feb  5 10:28:40 2026
 
 //Change the instance name and port connections to the signal names
 //--------Copy here to design--------
 
-    Gowin_pROM_SSD1306_Data your_instance_name(
+    Gowin_SDPB_VideoRAM your_instance_name(
         .dout(dout), //output [7:0] dout
-        .clk(clk), //input clk
+        .clka(clka), //input clka
+        .cea(cea), //input cea
+        .reseta(reseta), //input reseta
+        .clkb(clkb), //input clkb
+        .ceb(ceb), //input ceb
+        .resetb(resetb), //input resetb
         .oce(oce), //input oce
-        .ce(ce), //input ce
-        .reset(reset), //input reset
-        .ad(ad) //input [9:0] ad
+        .ada(ada), //input [10:0] ada
+        .din(din), //input [7:0] din
+        .adb(adb) //input [10:0] adb
     );
 
 //--------Copy end-------------------

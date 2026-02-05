@@ -5,8 +5,8 @@ version: '0.2'
 work_dir: ./dsim
 design_root_dir: ./src
 simulations:
-  - name: tb_oled_video_driver
-    options: '-top work.tb_oled_video_driver +acc+b -waves waves.mxd'
+  - name: tb_oled_driver
+    options: '-top work.tb_oled_driver +acc+b -waves waves.mxd'
   - name: tb_flash_to_oled_stream
     options: '-top work.tb_flash_to_oled_stream +acc+b -waves waves.mxd'
 source_files:
@@ -17,10 +17,6 @@ source_files:
   - language: verilog
     path: ..\src\spi_master\spi_master.vo
   - language: verilog
-    path: ..\src\oled_video_driver.sv
-  - language: verilog
-    path: ..\src\tb_oled_video_driver.sv
-  - language: verilog
     path: C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\simlib\gw1n\prim_sim.v
     library_name: gw1n
   - language: verilog
@@ -30,4 +26,12 @@ source_files:
     path: ..\src\flash_to_oled_stream.sv
   - language: verilog
     path: ..\src\tb_flash_to_oled_stream.sv
+  - language: verilog
+    path: ..\src\oled_driver.sv
+  - language: verilog
+    path: ..\src\tb_oled_driver.sv
+  - language: verilog
+    path: ..\src\oled_cmd_rom.sv
+  - language: verilog
+    path: ..\src\gowin_sdpb_video_ram\gowin_sdpb_video_ram.v
 library_search_paths: []

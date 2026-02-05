@@ -1,0 +1,21 @@
+-series GW1NSR
+-device GW1NSR-4C
+-device_version 
+-package QFN48P
+-part_number GW1NSR-LV4CQN48PC6/I5
+
+
+-mod_name Gowin_SDPB_VideoRAM
+-file_name gowin_sdpb_video_ram
+-path C:/Users/ChLin/workspace/Gowin_FPGA/spi_oled/src/gowin_sdpb_video_ram/
+-type RAM_SDP
+-file_type vlg
+-bram_b true
+-depth_0 2048
+-depth_1 2048
+-width_0 8
+-width_1 8
+-read_mode bypass
+-reset_mode sync
+-init_file C:/Users/ChLin/workspace/Gowin_FPGA/spi_oled/src/sdpb_dfufu.mi
+-init_match port_A
