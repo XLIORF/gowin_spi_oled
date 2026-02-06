@@ -5,15 +5,18 @@
     <Version>5</Version>
     <Device name="GW1NSR-4C" pn="GW1NSR-LV4CQN48PC6/I5">gw1nsr4c-000</Device>
     <FileList>
+        <File path="src/gowin_rom_bg/gowin_rom_bg.v" type="file.verilog" enable="1"/>
         <File path="src/gowin_rom_font/gowin_rom_font.v" type="file.verilog" enable="1"/>
         <File path="src/gowin_sdpb_video_ram/gowin_sdpb_video_ram.v" type="file.verilog" enable="1"/>
-        <File path="src/key_filter.sv" type="file.verilog" enable="1"/>
+        <File path="src/image_processor.sv" type="file.verilog" enable="1"/>
         <File path="src/oled_ascii_engine_prom.sv" type="file.verilog" enable="1"/>
-        <File path="src/oled_chart_demo.sv" type="file.verilog" enable="1"/>
         <File path="src/oled_cmd_rom.sv" type="file.verilog" enable="1"/>
         <File path="src/oled_driver.sv" type="file.verilog" enable="1"/>
+        <File path="src/oled_top.sv" type="file.verilog" enable="1"/>
         <File path="src/spi_master/spi_master.v" type="file.verilog" enable="1"/>
         <File path="src/spi_oled.cst" type="file.cst" enable="1"/>
-        <File path="src/ssd1306_init.mi" type="file.other" enable="1"/>
+        <File path="src/oled_font_5x7.mi" type="file.other" enable="1"/>
+        <File path="src/sdpb_furina.mi" type="file.other" enable="1"/>
+        <File path="src/ssd1306_vram_funingna.mi" type="file.other" enable="1"/>
     </FileList>
 </Project>
